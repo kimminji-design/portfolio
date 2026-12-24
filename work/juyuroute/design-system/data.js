@@ -120,10 +120,10 @@ const COMPONENTS = [
     ['C-06', '누름 피드백', '.press', '누를 수 있는 모든 요소에 붙여요.', '<button class="chip pr" type="button">눌러 보세요</button>', ['scale(.97) 100ms', '버튼은 scale(.98)'], '동작 줄이기를 켜면 바로 바뀌어요.'],
   ]],
   ['입력', [
-    ['C-07', '검색 입력', '.sinput', '장소와 카드를 찾아요.', '<div class="col"><span class="inp ph">목적지 검색</span><span class="inp">신한<i>×</i></span></div>', ['--g100 배경, radius 12, 16px', '플레이스홀더 --g400', '입력하면 지우기 버튼'], '무엇을 찾는 칸인지 플레이스홀더로 알려줘요.'],
+    ['C-07', '검색 입력', '.sinput', '장소와 카드를 찾아요.', '<div class="col"><span class="inp pl">목적지 검색</span><span class="inp">신한<i>×</i></span></div>', ['--g100 배경, radius 12, 16px', '플레이스홀더 --g400', '입력하면 지우기 버튼'], '무엇을 찾는 칸인지 플레이스홀더로 알려줘요.'],
     ['C-08', '입력 필드', '.field', '숫자와 단위를 함께 받아요.', '<span class="inp big"><b>1,600</b><i>원 이하</i></span>', ['--g100, radius 12', '값 18/600, 단위 --g500'], '단위는 입력값과 섞이지 않게 오른쪽에 고정해요.'],
     ['C-09', '휠 피커', '.wheel', '시각과 우회 시간을 골라요.', '<div class="wheel"><span>7</span><b>오전&emsp;8&emsp;00</b><span>9</span></div>', ['선택 행 --g900, 나머지 --g400', '알림 시각은 오전/오후, 시, 분 세 열'], '자주 쓰는 값부터 보이게 시작 위치를 정해요.'],
-    ['C-10', '텍스트 영역', '.qta', '문의와 메모처럼 긴 글을 받아요.', '<span class="inp area ph">불편했던 점이나 바라는 점을 적어 주세요<i>0/2000</i></span>', ['--g100 배경', '글자 수는 오른쪽 아래', '문의 사진은 최대 3장'], '한도에 닿기 전에도 글자 수를 보여줘요.'],
+    ['C-10', '텍스트 영역', '.qta', '문의와 메모처럼 긴 글을 받아요.', '<span class="inp area pl">불편했던 점이나 바라는 점을 적어 주세요<i>0/2000</i></span>', ['--g100 배경', '글자 수는 오른쪽 아래', '문의 사진은 최대 3장'], '한도에 닿기 전에도 글자 수를 보여줘요.'],
   ]],
   ['내비게이션과 컨테이너', [
     ['C-11', '상단 바', '.top', '메인 맨 위에 고정해요.', '<div class="top"><b>주유경로</b><span class="bub">최저가 주유소</span></div>', ['sticky', '로고, 안내 말풍선, 지도·알림·설정 아이콘'], '아이콘 순서는 지도, 알림, 설정으로 고정해요.'],
@@ -134,7 +134,7 @@ const COMPONENTS = [
     ['C-16', '확인 다이얼로그', '.cdlg', '되돌릴 수 없는 행동 앞에서 물어요.', '<div class="dlg"><b>최근 검색 기록을 모두 지울까요?</b><p>최근 검색어와 최근 장소가 지워지고, 되돌릴 수 없어요.</p><div><span class="ub gray">취소</span><span class="ub">지우기</span></div></div>', ['최대 340px, radius 24', 'scale(.94)에서 1로'], '되돌릴 수 있는 행동에는 토스트를 써요.'],
   ]],
   ['데이터 표시', [
-    ['C-17', '경로 입력 카드', '.route .rrow', '출발지, 경유지, 도착지를 받아요.', `<div class="ucard"><div class="pt">${pin(20, 'var(--g700)')}<span>현재 위치<small>부산 수영구 광안동</small></span></div><div class="pt">${pin(20, 'var(--blue)')}<span class="ph">도착지 선택</span></div></div>`, ['행 높이 56, 장소명 18/600, 주소 13', '도착지 핀만 --blue'], '경유지가 생기면 순서 손잡이를 보여줘요.'],
+    ['C-17', '경로 입력 카드', '.route .rrow', '출발지, 경유지, 도착지를 받아요.', `<div class="ucard"><div class="pt">${pin(20, 'var(--g700)')}<span>현재 위치<small>부산 수영구 광안동</small></span></div><div class="pt">${pin(20, 'var(--blue)')}<span class="pl">도착지 선택</span></div></div>`, ['행 높이 56, 장소명 18/600, 주소 13', '도착지 핀만 --blue'], '경유지가 생기면 순서 손잡이를 보여줘요.'],
     ['C-18', '주유소 행', '.st', '결과를 한 줄씩 비교해요.', '<div class="stn"><span><b>김해공항주유소</b><small>GS칼텍스 · 셀프</small><small>+3분 · +0.8km</small></span><span><b>1,769원</b><small class="bl">실질 1,596원</small><small>평균보다 ↓5,484원</small></span></div>', ['왼쪽: 이름 16/600, 추가 시간과 거리', '오른쪽: 리터당 가격 16/700, 실질 가격 --blue', '반대편에 있으면 태그로 표시'], '숫자는 오른쪽으로 맞추고, 블루는 실질 가격에만 써요.'],
     ['C-19', '리스트 행', '.li .item', '설정과 주유 조건에 써요.', `<div class="mini"><div class="li">유종<em class="bl">휘발유 ${CHEV}</em></div><div class="li">더 돌아가도 되는 시간<em>상관없음 ${CHEV}</em></div></div>`, ['padding 16×20', '정한 값 --blue, 기본값 --g500'], '값이 바뀐 항목을 색으로 구분해요.'],
     ['C-20', '태그', '.tag', '이름 옆에 붙는 작은 표시예요.', '<div class="row"><span class="tag">추천</span><span class="tag wn">반대편</span></div>', ['11/16 700, padding 1×6, radius 6', '--blue-l 배경, 주의가 필요하면 경고색'], '한 행에 두 개를 넘기지 않아요.'],

@@ -21,14 +21,30 @@ function perLiter(s) {
   const discount = card.checked && s.gs ? AMOUNT * 0.1 : 0;
   return (AMOUNT + detour - discount) / liters;
 }
+const rank = document.getElementById('rank');
+const items = stations.map(s => {
+  const li = document.createElement('li');
+  li.innerHTML = `<span>${s.name}<small>+${s.min}분, +${s.km.toFixed(1)}km</small></span><b><em></em><small>리터당 ${won(s.price)}</small></b>`;
+  return { ...s, li };
+});
+const still = matchMedia('(prefers-reduced-motion: reduce)');
 function draw() {
   const max = +lim.value;
-  const list = stations.map(s => ({ ...s, real: perLiter(s), ok: s.min <= max }))
-    .sort((a, b) => b.ok - a.ok || a.real - b.real);
+  const before = new Map(items.map(s => [s, s.li.getBoundingClientRect().top]));
+  const list = items.map(s => ({ s, real: perLiter(s), ok: s.min <= max })).sort((a, b) => b.ok - a.ok || a.real - b.real);
+  list.forEach(({ s, real, ok }, i) => {
+    s.li.className = i ? (ok ? '' : 'out') : 'top';
+    s.li.querySelector('em').textContent = won(real);
+    rank.append(s.li);
+  });
+  // 순서가 바뀐 줄만 원래 자리에서 새 자리로 움직여요
+  if (!still.matches) items.forEach(s => {
+    const d = before.get(s) - s.li.getBoundingClientRect().top;
+    if (d && before.get(s)) s.li.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0,0,.15,1)' });
+  });
+  lim.style.setProperty('--p', max / lim.max * 100 + '%');
   document.getElementById('limv').textContent = max ? max + '분까지' : '돌아가지 않기';
-  document.getElementById('rank').innerHTML = list.map((s, i) =>
-    `<li class="${s.ok ? '' : 'out'}${i ? '' : ' top'}"><span>${s.name}<small>+${s.min}분, +${s.km.toFixed(1)}km${s.ok ? '' : ', 시간 초과'}</small></span><b>${won(s.real)}<small>리터당 ${won(s.price)}</small></b></li>`).join('');
-  document.getElementById('say').textContent = `${list[0].name}가 가장 덜 내요. 리터당 실질 ${won(list[0].real)}이에요.`;
+  document.getElementById('say').textContent = `${list[0].s.name}가 가장 덜 내요`;
 }
 lim.addEventListener('input', draw);
 card.addEventListener('change', draw);

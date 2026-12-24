@@ -8,32 +8,28 @@
 <meta property="og:title" content="가는 길에 실제로 덜 내는 주유소를 찾고 싶어서">
 <meta property="og:description" content="기획부터 Google Play 출시까지 4주, 주유경로를 만들며 내린 결정들">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="case.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="bar">
-  <a href="../">김민지 포트폴리오</a>
+<header class="gnb"><div>
+  <a class="me" href="../">김민지</a>
   <nav aria-label="주유경로"><a href="./" aria-current="page">회고</a><a href="design-system/">디자인 시스템</a></nav>
-</header>
+</div></header>
 
 <main id="main">
-<section class="hero">
-  <div class="intro">
-    <h1>가는 길에 실제로 덜 내는 주유소를 찾고 싶어서</h1>
-    <p class="lead">기획부터 Google Play 출시까지 4주, 주유경로를 만들며 내린 결정들이에요.</p>
-    <dl>
-      <div><dt>역할</dt><dd>기획·UX·UI·데이터 설계<br>구현은 AI와 함께</dd></div>
-      <div><dt>기간</dt><dd>2026년 11–12월, 4주</dd></div>
-      <div><dt>현재</dt><dd>Google Play 정식 출시<br>실사용 전환 효과는 아직 측정 전</dd></div>
-    </dl>
-    <p class="links"><a class="btn" href="https://app.juyuroute.workers.dev">웹에서 써 보기</a><a class="btn sub" href="https://play.google.com/store/apps/details?id=kr.juyuroute.app">Google Play에서 보기</a></p>
-  </div>
-  <figure class="shot">
-    <img src="images/hero-result.webp" width="780" height="1524" alt="주유경로 검색 결과. 주유소마다 추가 시간, 리터당 가격, 카드 할인을 넣은 실질 가격이 함께 보인다.">
-    <figcaption>광안리에서 김해공항까지 휘발유 5만원을 넣을 때의 결과예요. 리터당 1,769원인 김해공항주유소가 카드 할인을 넣으면 1,749원인 곳보다 싸요.</figcaption>
-  </figure>
-</section>
+<header class="hero">
+  <h1>가는 길에 실제로 덜 내는<br>주유소를 찾고 싶어서</h1>
+  <p>기획부터 Google Play 출시까지 4주, 주유경로를 만들며 내린 결정들이에요.</p>
+  <div class="go"><a class="btn" href="https://app.juyuroute.workers.dev">웹에서 써 보기</a><a class="btn sub" href="https://play.google.com/store/apps/details?id=kr.juyuroute.app">Google Play에서 보기</a></div>
+</header>
+<div class="stage cover"><div class="ph"><img src="images/JR-HM-001.webp" width="780" height="1688" alt="주유경로 메인. 출발지와 도착지, 주유 조건을 정한다."></div><div class="ph"><img src="images/JR-RT-001.webp" width="780" height="1688" alt="검색 결과. 주유소마다 추가 시간, 리터당 가격, 카드 할인을 넣은 실질 가격이 함께 보인다."></div><div class="ph"><img src="images/JR-ST-001.webp" width="780" height="1688" alt="주유소 상세. 들렀다 가면 더 걸리는 시간과 아끼는 금액이 보인다."></div></div>
+<dl class="facts">
+  <div><dt>역할</dt><dd>기획, UX, UI, 데이터 설계<br>구현은 AI와 함께</dd></div>
+  <div><dt>기간</dt><dd>2026년 11–12월, 4주</dd></div>
+  <div><dt>현재</dt><dd>Google Play 정식 출시<br>실사용 전환 효과는 아직 측정 전</dd></div>
+</dl>
 
 <article>
   <section>
@@ -43,7 +39,14 @@
 
   <section>
     <h2>가격표 대신 ‘실제로 내는 돈’으로 비교해요</h2>
-    <p class="formula"><span>주유 가격</span> <span><i>+</i> 우회 연료비</span> <span><i>+</i> 통행료</span> <span><i>−</i> 카드 할인</span></p>
+    <p>리터당 가격에 우회 연료비와 통행료를 더하고 카드 할인을 빼요. 그 돈을 주유량으로 나눈 값이 실질 가격이에요.</p>
+  </section>
+  <figure class="wide bill">
+    <div><h3>우경주유소</h3><p class="tagp">1,749<small>원/L</small></p><dl><div><dt>주유 금액</dt><dd>50,000원</dd></div><div><dt>우회 연료비, 1.1km</dt><dd>+160원</dd></div><div><dt>통행료</dt><dd>0원</dd></div><div><dt>카드 할인</dt><dd>없음</dd></div><div class="sum"><dt>실제로 내는 돈</dt><dd>50,160원</dd></div></dl><p class="real">실질 가격<b>1,755원</b></p></div>
+    <div class="win"><h3>김해공항주유소</h3><p class="tagp">1,769<small>원/L</small></p><dl><div><dt>주유 금액</dt><dd>50,000원</dd></div><div><dt>우회 연료비, 0.8km</dt><dd>+118원</dd></div><div><dt>통행료</dt><dd>0원</dd></div><div><dt>카드 할인, 10%</dt><dd>−5,000원</dd></div><div class="sum"><dt>실제로 내는 돈</dt><dd>45,118원</dd></div></dl><p class="real">실질 가격<b>1,596원</b></p></div>
+    <figcaption>광안리에서 김해공항까지, 휘발유 5만원을 넣을 때예요. 가격표로는 김해공항주유소가 리터당 20원 비싸지만 실제로 내는 돈은 더 적어요.</figcaption>
+  </figure>
+  <section class="cont">
     <p>경로를 따라 후보를 모은 뒤, 상위 후보만 실제 도로 기준으로 우회 경로를 다시 계산해요. 전국 주유소 약 11,800곳과 할인카드 200개 이상을 다뤄요.</p>
     <p>계산 과정은 화면에 다 보여주지 않아요. ‘+3분’, ‘평균보다 n원 아껴요’처럼 주유소를 고를 때 필요한 숫자만 남겼어요.</p>
   </section>
@@ -55,9 +58,9 @@
     <p>처음엔 시간당 금액을 입력받아 비용에 더하려 했어요. 그런데 직접 써 보니 내 시간이 한 시간에 얼마인지 정하는 것부터 애매했어요. 같은 10분도 출근길과 여유 있는 날에는 다르게 느껴지니까요.</p>
     <p>지금은 몇 분까지 더 돌아가도 괜찮은지를 골라요. 시간의 한도는 사용자가 정하고, 앱은 그 안에서 금액을 비교해요. 직접 써 보고 내린 판단이에요.</p>
   </section>
-  <figure class="wide pair change">
-    <div class="before"><b>처음 구상</b><p>내 시간의 값어치</p><p class="blank"><span>?</span>원/시간</p><small>화면 캡처가 아니라 구상을 옮긴 도식이에요</small></div>
-    <div><b>지금</b><img loading="lazy" src="images/time-picker.webp" width="780" height="784" alt="얼마나 더 돌아가도 괜찮은지 선택하는 시트. 10분이 선택되어 있다."></div>
+  <figure class="wide change">
+    <div class="tile"><b>처음 구상</b><div class="idea"><p>내 시간의 값어치</p><p class="blank"><span>?</span>원 / 시간</p></div><small>구상을 옮긴 도식이에요</small></div>
+    <div class="tile bl"><b>지금</b><img loading="lazy" src="images/time-picker.webp" width="780" height="784" alt="얼마나 더 돌아가도 괜찮은지 고르는 시트. 10분이 선택되어 있다."></div>
   </figure>
 
   <section class="wide try" aria-labelledby="tryh">
@@ -66,7 +69,7 @@
       <p>첫 화면의 검색 결과로 직접 비교해 보세요.</p>
       <label for="lim">더 돌아가도 되는 시간 <output id="limv" for="lim">10분까지</output></label>
       <input id="lim" type="range" min="0" max="16" value="10">
-      <label class="check"><input id="card" type="checkbox" checked> 카드 할인 넣기</label>
+      <label class="check">카드 할인 넣기 <input id="card" type="checkbox" role="switch" checked></label>
       <p id="say" aria-live="polite"></p>
     </div>
     <ol id="rank"></ol>
@@ -78,6 +81,12 @@
     <p>직선거리로 추정하거나 카카오 다중 목적지 길찾기 API를 쓰면 더 빠르고 비용도 아낄 수 있었어요. 문제는 통행료였어요. 다중 목적지 API의 요약에는 거리와 시간만 있고, 직선거리로도 통행료는 알 수 없어요.</p>
     <p>더 가까워도 통행료 때문에 비싸지는 곳을 가려내는 게 이 앱의 핵심이에요. 그래서 실제 도로 기준 길찾기를 유지하고, 다시 계산하는 대상을 상위 후보로 좁혔어요.</p>
   </section>
+  <figure class="wide">
+    <table class="cmpt"><caption class="sr">우회 비용을 구하는 세 가지 방식 비교</caption><thead><tr><th scope="col">우회 비용을 구하는 방식</th><th scope="col">거리와 시간</th><th scope="col">통행료</th></tr></thead><tbody>
+    <tr><th scope="row">직선거리로 추정</th><td>추정만 가능</td><td class="x">알 수 없음</td></tr>
+    <tr><th scope="row">다중 목적지 길찾기</th><td>알 수 있음</td><td class="x">알 수 없음</td></tr>
+    <tr class="pick"><th scope="row">실제 도로 기준 길찾기<small>지금 쓰는 방식</small></th><td>알 수 있음</td><td>알 수 있음</td></tr></tbody></table>
+  </figure>
 
   <section>
     <h3>위치는 서버에 남기지 않기</h3>
@@ -90,16 +99,18 @@
     <p>가격은 한국석유공사 오피넷에서 가져와요. 무료 API는 하루 300회까지 쓸 수 있어요. 오피넷에 이용 조건을 문의했고, 답변을 받은 뒤 가격 수집을 하루 4회에서 1회로 줄였어요.</p>
     <p>지금은 매일 오전 6시에 갱신해요. 그 대신 결과를 보여주기 전에 상위 3곳의 가격만 한 번 더 확인해요. 가격 알림도 하루 한 번, 사용자가 정한 시각에 보내요.</p>
   </section>
+  <figure class="wide day"><ol>
+    <li><b>오전 6시</b><span>전체 가격을 한 번 갱신해요</span></li>
+    <li><b>검색할 때</b><span>상위 3곳의 가격만 다시 확인해요</span></li>
+    <li><b>정한 시각</b><span>목표 가격 이하이면 알림을 보내요</span></li>
+  </ol></figure>
 
   <section>
     <h3>메인에는 경로 찾기만</h3>
     <p>메인에 ‘내 주변’과 ‘경로 찾기’를 함께 뒀더니 앱의 정체성이 흐려졌어요. 앱을 열자마자 두 가지 방식 중 하나를 골라야 했고요.</p>
     <p>메인에는 경로 찾기만 남겼어요. 주변 가격을 둘러보는 기능은 지도로 옮기고, 상단 아이콘으로 바로 열게 했어요.</p>
   </section>
-  <figure class="wide pair phones">
-    <div><img loading="lazy" src="images/JR-HM-001.webp" width="780" height="1688" alt="메인 화면. 출발지와 도착지 입력, 주유 조건이 있다."><figcaption>메인은 경로 찾기에 집중해요</figcaption></div>
-    <div><img loading="lazy" src="images/JR-RT-003.webp" width="780" height="1688" alt="필터 시트. 주유 방식, 부가정보, 운영기관을 고른다."><figcaption>세부 조건은 결과를 본 뒤에 좁혀요</figcaption></div>
-  </figure>
+  <figure class="wide"><div class="stage two"><div class="ph"><img loading="lazy" src="images/JR-HM-001.webp" width="780" height="1688" alt="메인 화면. 출발지와 도착지 입력, 주유 조건이 있다."></div><div class="ph"><img loading="lazy" src="images/JR-RT-003.webp" width="780" height="1688" alt="필터 시트. 주유 방식, 부가정보, 운영기관을 고른다."></div></div><figcaption>메인은 경로 찾기에 집중하고, 세부 조건은 결과를 본 뒤에 좁혀요</figcaption></figure>
 
   <section>
     <h3>권한 창은 폰의 기본 창으로</h3>
@@ -111,12 +122,10 @@
     <h2>같은 규칙으로 맞춘 화면들</h2>
     <p>블루는 선택값과 카드 할인가처럼 시선이 가야 하는 곳에만 썼어요. 빈 화면, 토스트, 지도 말풍선은 공통 컴포넌트로 묶었어요.</p>
     <p>바텀시트는 손가락을 그대로 따라오고, 튕긴 속도를 반영해 넘어가요. ‘동작 줄이기’를 켜면 바로 전환돼요. 화면을 고칠 때는 수정 전후 9개 화면을 픽셀 단위로 비교해 레이아웃이 틀어지지 않았는지 확인했어요.</p>
-    <p><a href="design-system/">컴포넌트, 화면 명세, 유저 플로우는 디자인 시스템에 정리했어요</a></p>
+    
   </section>
-  <figure class="wide pair phones">
-    <div><img loading="lazy" src="images/JR-ST-001.webp" width="780" height="1688" alt="라이트 테마의 주유소 상세 화면"><figcaption>주유소 상세, 라이트</figcaption></div>
-    <div><img loading="lazy" src="images/JR-ST-001-dark.webp" width="780" height="1688" alt="다크 테마의 주유소 상세 화면"><figcaption>주유소 상세, 다크</figcaption></div>
-  </figure>
+  <figure class="wide"><div class="stage half"><div class="ph"><img loading="lazy" src="images/JR-ST-001.webp" width="780" height="1688" alt="라이트 테마의 주유소 상세 화면"></div><div class="ph dk"><img loading="lazy" src="images/JR-ST-001-dark.webp" width="780" height="1688" alt="다크 테마의 주유소 상세 화면"></div></div><figcaption>같은 컴포넌트가 라이트와 다크에서 토큰만 바꿔 써요</figcaption></figure>
+  <a class="wide next" href="design-system/"><span><b>주유경로 디자인 시스템</b>컴포넌트 33개, 화면 34개 명세, 유저 플로우를 정리했어요</span><i>보러 가기</i></a>
 
   <section>
     <h2>효과는 아직 측정 전이에요</h2>
@@ -136,10 +145,7 @@
 </article>
 </main>
 
-<footer class="foot">
-  <p><a href="https://app.juyuroute.workers.dev">웹에서 써 보기</a><a href="https://play.google.com/store/apps/details?id=kr.juyuroute.app">Google Play에서 보기</a><a href="design-system/">디자인 시스템</a><a href="../">포트폴리오</a></p>
-  <small>가격 출처: 한국석유공사 오피넷</small>
-</footer>
+<footer class="ft"><div><div><b>김민지</b><p>가격 출처: 한국석유공사 오피넷</p></div><nav aria-label="바로 가기"><a href="../">모든 작업</a><a href="design-system/">디자인 시스템</a><a href="https://app.juyuroute.workers.dev">주유경로 웹</a><a href="https://play.google.com/store/apps/details?id=kr.juyuroute.app">Google Play</a></nav></div></footer>
 <script src="case.js"></script>
 </body>
 </html>

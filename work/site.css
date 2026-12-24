@@ -1,0 +1,28 @@
+/* work/ 아래 모든 페이지가 함께 쓰는 토큰, 머리글, 바닥글, 화면 타일 */
+:root{--ff:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+--ink:#1b1f29;--tx:#434a5b;--sub:#6a7182;--ln:#e9ebef;--tile:#f4f5f7;--k:#2669f1;--kl:#e6eefd;
+--out:cubic-bezier(0,0,.15,1);--w:1120px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tx);font:400 17px/1.8 var(--ff);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,dl,dd,ol,ul,figure{margin:0}h1,h2,h3,h4,b,strong{color:var(--ink)}h1,h2,h3,h4{font-weight:700;letter-spacing:-.022em;text-wrap:balance}
+ol,ul{padding:0;list-style:none}img{display:block;max-width:100%;height:auto}button,input{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--k);outline-offset:4px;border-radius:8px}[tabindex="-1"]:focus{outline:0}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:99}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gnb{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px)}
+.gnb>div{max-width:calc(var(--w) + 48px);margin:auto;padding:0 24px;height:64px;display:flex;justify-content:space-between;align-items:center}
+.gnb a{font-size:16px;font-weight:500;color:var(--sub);padding:10px 0;transition:color .15s}.gnb a:hover,.gnb [aria-current]{color:var(--ink)}.gnb .me{font-size:18px;font-weight:700;color:var(--ink)}
+.gnb nav{display:flex;gap:28px}
+.ft{background:var(--tile);margin-top:140px;padding:56px 24px 64px;font-size:15px}.ft>div{max-width:var(--w);margin:auto;display:flex;justify-content:space-between;gap:24px 48px;flex-wrap:wrap}
+.ft b{font-size:17px}.ft p{color:var(--sub)}.ft nav{display:flex;flex-wrap:wrap;gap:4px 28px}.ft nav a{color:var(--tx);font-weight:500;padding:4px 0}.ft nav a:hover{color:var(--k)}
+/* 앱 화면 캡처를 담는 틀 */
+.ph{background:#fff;padding:6px;border-radius:13%/6%;box-shadow:0 0 0 1px rgba(27,31,41,.07),0 30px 60px -20px rgba(24,48,104,.28)}
+.ph img{width:100%;border-radius:11.5%/5.3%}
+.ph.dk{background:#2c3241}
+/* 여러 화면을 아래로 자르는 넓은 타일 */
+.stage{background:var(--kl);border-radius:28px;overflow:hidden;display:flex;justify-content:center;gap:4%;position:relative}
+.stage .ph{flex:none}
+@media(max-width:700px){body{font-size:16.5px}.gnb>div{height:56px;padding:0 20px}.gnb nav{gap:18px}.gnb a{font-size:15px}.ft{margin-top:96px;padding:44px 20px 52px}.stage{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
