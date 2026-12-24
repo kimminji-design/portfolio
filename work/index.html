@@ -5,23 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>김민지, 프로덕트 디자이너</title>
 <meta name="description" content="직접 만든 제품과 만들면서 내린 결정">
+<link rel="icon" type="image/png" href="endand.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="site.css">
 <style>
-main{padding:0 var(--g)}h1{font-size:clamp(28px,2.8vw,40px);line-height:1.35;letter-spacing:-.01em;padding:clamp(72px,11vw,150px) 0 clamp(96px,14vw,200px) clamp(0px,2.7vw,40px);max-width:24em}
-h2{font-size:24px;line-height:1.2;margin-bottom:28px}
+main{padding:0 var(--g)}.me{padding:clamp(56px,7vw,100px) 0 clamp(88px,11vw,160px)}.me>div{display:flex;align-items:center;gap:16px;line-height:1.4}.me b{display:block;font-size:18px}.me small{font-size:15px;color:var(--sub)}
+h1{font-size:clamp(30px,3.4vw,48px);line-height:1.35;letter-spacing:-.015em;margin:clamp(36px,4vw,56px) 0 24px}.me p{font-size:17px;max-width:36em}
+h2{font-size:24px;line-height:1.2;margin-bottom:28px}.cv{margin-top:clamp(96px,12vw,170px)}.cv li{display:grid;grid-template-columns:1.1fr 2fr 150px;gap:4px 32px;padding:20px 0;border-top:1px solid var(--ln)}.cv li:first-child{border-color:#000}.cv b{font-weight:500}.cv span{color:var(--sub);font-variant-numeric:tabular-nums}.cv span:last-child{text-align:right}
+@media(max-width:700px){.cv li{grid-template-columns:1fr;line-height:1.6}.cv span:last-child{text-align:left}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <main id="main">
-  <h1>프로덕트 디자이너 김민지예요. 직접 만든 제품과, 만들면서 내린 결정을 정리해요.</h1>
+  <section class="me">
+    <div><img src="endand.png" width="64" height="64" alt="EndAnd 프로필 이미지"><p><b>김민지</b><small>EndAnd</small></p></div>
+    <h1>비즈니스를 읽고<br>경험으로 설계하는 디자이너</h1>
+    <p>8년 넘게 금융, 엔터프라이즈, 모빌리티 서비스를 디자인했어요. 여기에는 직접 만든 제품과, 만들면서 내린 결정을 정리해요.</p>
+  </section>
   <h2>주유경로</h2>
   <div class="works">
     <a href="juyuroute/"><div class="th"><span class="ph"><img loading="lazy" src="juyuroute/images/JR-HM-001.webp" width="780" height="1688" alt=""></span><span class="ph"><img loading="lazy" src="juyuroute/images/JR-RT-001.webp" width="780" height="1688" alt=""></span><span class="ph"><img loading="lazy" src="juyuroute/images/JR-ST-001.webp" width="780" height="1688" alt=""></span></div><h3>가는 길에 실제로 덜 내는 주유소를 찾고 싶어서</h3><p>회고, 앱, 2026</p></a>
     <a href="juyuroute/design-system/"><div class="th"><span class="ph"><img loading="lazy" src="juyuroute/images/JR-HM-002.webp" width="780" height="1688" alt=""></span><span class="ph"><img loading="lazy" src="juyuroute/images/JR-ST-001-dark.webp" width="780" height="1688" alt=""></span><span class="ph"><img loading="lazy" src="juyuroute/images/JR-RT-003.webp" width="780" height="1688" alt=""></span></div><h3>주유경로 디자인 시스템</h3><p>컴포넌트, 화면 명세, 유저 플로우</p></a>
   </div>
+  <section class="cv"><h2>주요 프로젝트</h2>
+    <ul>
+      <li><b>HD현대중공업 홈페이지 리뉴얼</b><span>반응형 웹사이트 디자인 단독 수행</span><span>2025.02–2025.07</span></li>
+      <li><b>우리WON뱅킹 앱 재구축</b><span>핵심 서비스 UI 디자인, 인터랙션 가이드와 그래픽 리드</span><span>2023.10–2024.11</span></li>
+      <li><b>KB태블릿브랜치 리뉴얼</b><span>메인과 일부 서브 화면, 다크·라이트 테마 설계</span><span>2022.06–2022.12</span></li>
+      <li><b>KB모바일브랜치 리뉴얼</b><span>메인 3종과 일부 서브 화면, 그래픽 시스템 구축</span><span>2021.12–2022.06</span></li>
+    </ul>
+  </section>
 </main>
-<footer class="ft">© 2026 김민지</footer>
+<footer class="ft">© 2026 EndAnd, 김민지</footer>
 </body>
 </html>
