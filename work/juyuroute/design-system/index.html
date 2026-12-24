@@ -23,15 +23,15 @@
 <section data-p="home">
   <h1>주유경로 디자인 시스템</h1>
   <p class="ld">실제로 내는 돈이 가장 적은 주유소를 찾는 앱의 UI 기준.</p>
-  <div class="banner" id="banner" aria-hidden="true" inert></div>
+  <img class="banner" src="art/cover.svg" width="1200" height="600" alt="">
   <div class="cards" id="cards"></div>
 </section>
 <section data-p="principles">
   <h1>원칙과 표기</h1>
   <ul class="prin">
-    <li><div class="ui"><div class="big3"><b>+3분</b><small>평균보다 ↓5,484원</small></div></div><h2>고를 때 필요한 숫자만</h2><p>계산은 뒤에서 하고, 화면에는 결정에 필요한 값만 보여준다.</p></li>
-    <li><div class="ui"><div class="mini"><div class="li">유종<em class="bl">휘발유</em></div><div class="li">우회 시간<em>상관없음</em></div></div></div><h2>블루는 아껴서</h2><p>선택값, 카드 할인가, 주요 버튼처럼 시선이 가야 하는 곳에만 쓴다.</p></li>
-    <li><div class="ui"><div class="snaps"><span style="height:28%">peek</span><span style="height:58%">mid</span><span style="height:92%">full</span></div></div><h2>손을 따라오는 화면</h2><p>시트는 손가락을 1:1로 따라오고, 놓으면 스프링으로 제자리를 찾는다.</p></li>
+    <li><img src="art/p1.svg" width="400" height="280" alt=""><h2>고를 때 필요한 숫자만</h2><p>계산은 뒤에서 하고, 화면에는 결정에 필요한 값만 보여준다.</p></li>
+    <li><img src="art/p2.svg" width="400" height="280" alt=""><h2>블루는 아껴서</h2><p>선택값, 카드 할인가, 주요 버튼처럼 시선이 가야 하는 곳에만 쓴다.</p></li>
+    <li><img src="art/p3.svg" width="400" height="280" alt=""><h2>손을 따라오는 화면</h2><p>시트는 손가락을 1:1로 따라오고, 놓으면 스프링으로 제자리를 찾는다.</p></li>
   </ul>
   <h2>표기 규칙</h2>
 <table class="stack"><thead><tr><th>표기</th><th>이렇게 쓴다</th><th>이유</th></tr></thead><tbody>
@@ -79,7 +79,7 @@
 <section data-p="events"><h1>이벤트 사전</h1><p class="ld">북극성 지표는 주간 navi_send 횟수다. 앞의 네 이벤트가 퍼널이고, 나머지는 막히는 이유를 찾는 데 쓴다.</p><ol class="fun" id="fun"></ol><div class="scr"><table class="evt"><thead><tr><th>이벤트</th><th>보내는 때</th><th>화면</th><th>파라미터</th></tr></thead><tbody id="ev"></tbody></table></div><p class="note">현재 위치, 주소, 검색어 원문, 목표 가격, 메모는 보내지 않는다. 검색은 글자 수(query_len)만 기록한다.</p></section>
 <section data-p="log"><h1>변경 이력</h1>
   <table class="stack"><thead><tr><th>버전</th><th>날짜</th><th>바뀐 내용</th></tr></thead><tbody>
-    <tr><td>v1.2</td><td>2026-12-24</td><td>화면 ID에 상태 코드와 등급 추가. 일시적인 오류 화면(JR-CM-005) 추가. 화면별 명세와 분기 추가. 가격 요약(C-21)과 이벤트 사전을 앱 1.1.5에 맞춰 수정</td></tr>
+    <tr><td>v1.2</td><td>2026-12-24</td><td>화면 ID에 상태 코드와 등급 추가. 일시적인 오류 화면(JR-CM-005) 추가. 화면별 명세와 분기 추가. 가격 요약(C-21)과 이벤트 사전을 앱 1.1.5에 맞춰 수정. 최신 가격 재확인을 없애고 06시 가격으로 통일</td></tr>
     <tr><td>v1.1</td><td>2026-12-24</td><td>회색 팔레트를 쿨 그레이로 교체. 다크 카드 테두리 5%에서 2.5%로 변경</td></tr>
   </tbody></table>
   <p class="note">앱 1.1.5, 기준 폭 360~560px. 화면 캡처는 2026년 12월 24일 앱에서 찍었다. 테스트 환경이라 지도 타일은 비어 있다. 가격 출처: 한국석유공사 오피넷</p>

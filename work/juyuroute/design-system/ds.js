@@ -9,15 +9,13 @@ const short = n => n.replace(/\(.*/, '');
 const press = (box, b) => [...box.children].forEach(x => x.setAttribute('aria-pressed', x === b));
 
 // 개요
-$('banner').innerHTML = [['C-18', 'C-02', 'C-21'], ['C-23', 'C-17', 'C-01', 'C-28'], ['C-22', 'C-19', 'C-29', 'C-04']].map(col => `<div>${col.map(n => byNo[n].demo).join('')}</div>`).join('');
-$('banner').classList.add('ui');
 
 $('cards').innerHTML = [
-  ['color', '파운데이션', '컬러, 타이포그래피, 간격, 모션', `<div class="cc">${['--blue', '--g900', '--g700', '--g500', '--g300', '--g100'].map(n => `<i style="background:${COLORS.find(c => c[0] === n)[1]}"></i>`).join('')}</div>`],
-  ['components', '컴포넌트', `${COMPS.length}개의 스펙과 쓰는 규칙`, `<div class="ui cu">${byNo['C-03'].demo}${byNo['C-02'].demo}</div>`],
-  ['screens', '화면', `${SCREENS.length}개 화면의 명세와 상태`, `<div class="cs">${['JR-HM-002', 'JR-RT-001', 'JR-ST-003'].map(i => shot(i)).join('')}</div>`],
-  ['flows', '유저 플로우', `핵심 흐름 ${FLOWS.length}개와 예외`, `<div class="cf">${FLOWS[0].steps.slice(3).map(s => `<span>${short(byId[s[1]].name)}</span>`).join('')}</div>`],
-].map(([h, t, d, v]) => `<a href="#${h}"><div class="cv" aria-hidden="true">${v}</div><h2>${t}</h2><p>${d}</p></a>`).join('');
+  ['color', '파운데이션', '컬러, 타이포그래피, 간격, 모션', 'foundation'],
+  ['components', '컴포넌트', `${COMPS.length}개의 스펙과 쓰는 규칙`, 'components'],
+  ['screens', '화면', `${SCREENS.length}개 화면의 명세와 상태`, 'screens'],
+  ['flows', '유저 플로우', `핵심 흐름 ${FLOWS.length}개와 예외`, 'flows'],
+].map(([h, t, d, v]) => `<a href="#${h}"><img src="art/${v}.svg" width="640" height="340" alt=""><h2>${t}</h2><p>${d}</p></a>`).join('');
 
 // 컬러
 const cg = [['브랜드', /blue/], ['그레이', /^--g\d/], ['면', /^--(bg|hbg|card|raise|toast)$/], ['상태', /red|warn|orange|yellow/]];
@@ -32,6 +30,15 @@ $('play').onclick = e => { const c = $('dv').classList.toggle('off'); e.target.t
 
 // 컴포넌트 목록
 $('comps').innerHTML = COMPONENTS.map(([g, l]) => `<h2>${g}</h2><div class="cg">${l.map(c => `<div class="cc1"><div class="ui" aria-hidden="true" inert>${c[4]}</div><a href="#${c[0]}">${c[1]}</a><small>${c[0]}</small></div>`).join('')}</div>`).join('');
+
+// 견본마다 크기가 달라서 칸에 맞춰 키우거나 줄임
+function fit() {
+  document.querySelectorAll('.cc1 .ui').forEach(u => {
+    const d = u.firstElementChild; d.style.zoom = 1;
+    const w = d.offsetWidth || d.getBoundingClientRect().width, h = d.offsetHeight || d.getBoundingClientRect().height;
+    if (w) d.style.zoom = Math.min(u.clientWidth * .74 / w, u.clientHeight * .68 / h, 1.7);
+  });
+}
 
 // 화면 ID 체계
 $('areas').innerHTML = Object.entries(AREAS).map(([k, v]) => `<tr><td>${k}</td><td>${v}</td><td>${SCREENS.filter(s => s.id.includes(`-${k}-`)).length}</td></tr>`).join('');
@@ -160,6 +167,7 @@ function go() {
   if (!first) { if (p !== 'flows' || last !== 'flows') scrollTo({ top: 0, behavior: 'instant' }); t.tabIndex = -1; t.focus({ preventScroll: true }); }
   first = false; last = p;
   callouts();
+  if (p === 'components') fit();
   if (cur && innerWidth > 1000) { const n = $('nav'), y = cur.offsetTop; if (y < n.scrollTop + 40 || y > n.scrollTop + n.clientHeight - 80) n.scrollTop = y - 200; }
 }
 addEventListener('hashchange', go);
