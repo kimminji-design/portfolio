@@ -51,7 +51,7 @@ $('af').innerHTML = `<button type="button" data-a="" aria-pressed="true">전체<
 function rows() {
   const q = $('q').value.trim().toLowerCase();
   const l = SCREENS.filter(s => (!area || s.id.includes(`-${area}-`)) && (!q || [s.id, s.name, s.c, s.ev, s.type, s.el].join(' ').toLowerCase().includes(q)));
-  $('cnt').textContent = l.length ? `${l.length}개 화면` : '맞는 화면이 없어요. 검색어를 지우거나 영역을 전체로 바꿔 보세요.';
+  $('cnt').textContent = l.length ? `${l.length}개 화면` : '맞는 화면이 없다. 검색어를 지우거나 영역을 전체로 바꾸면 된다.';
   $('rows').innerHTML = view === 'g'
     ? `<div class="sgd">${l.map(s => `<a href="#${s.id}">${shot(s.id)}<b>${s.name}</b><small>${s.id}</small></a>`).join('')}</div>`
     : `<div class="scr" tabindex="0" role="region" aria-label="화면 목록 표"><table class="lst"><thead><tr><th>화면 ID</th><th>화면명</th><th>IA</th><th>유형</th><th>등급</th><th>상태</th><th>이벤트</th></tr></thead><tbody>${l.map(s => `<tr><td>${link(s.id)}</td><td><b>${s.name}</b></td><td>${s.no}</td><td>${s.type}</td><td>${s.grade}</td><td>${s.st.map(x => x[0]).join(' ')}</td><td>${tags(s.ev)}</td></tr>`).join('')}</tbody></table></div>`;
@@ -94,7 +94,7 @@ function comp(no) {
   const g = $('detail').querySelector('.tb');
   g.onclick = e => { const b = e.target.closest('button'); if (b) { press(g, b); $('pv').dataset.ui = b === g.lastElementChild ? 'dark' : ''; } };
 }
-// 견본 요소의 위치를 재서 번호와 지시선을 그려요
+// 견본 요소의 위치를 재서 번호와 지시선을 그린다
 function callouts() {
   const pv = $('pv'); if (!pv || $('detail').hidden) return;
   const no = location.hash.slice(1), box = pv.getBoundingClientRect(), dm = pv.querySelector('.dm'), d = dm.getBoundingClientRect();
@@ -137,26 +137,10 @@ const NAV = [
   ['화면 설계', [['ia', '정보 구조'], ['screens', '화면 목록'], ['ids', '화면 ID 체계'], ['flows', '유저 플로우'], ['events', '이벤트 사전']]],
 ];
 $('gn').innerHTML = NAV.map(([t, l]) => `<a href="#${l[0][0]}">${t}</a>`).join('');
-$('nav').innerHTML = NAV.map(([t, l]) => `<div><b>${t}</b>${l.map(([h, n, sub]) => h ? `<a href="#${h}">${n}</a>` : `<span class="grp">${n}</span>${sub.map(([h, n]) => `<a class="s" href="#${h}">${n}</a>`).join('')}`).join('')}</div>`).join('') + '<p><a href="../">회고 읽기</a><a href="../../">모든 작업</a></p>';
+$('nav').innerHTML = NAV.map(([t, l]) => `<div><b>${t}</b>${l.map(([h, n, sub]) => h ? `<a href="#${h}">${n}</a>` : `<span class="grp">${n}</span>${sub.map(([h, n]) => `<a class="sub" href="#${h}">${n}</a>`).join('')}`).join('')}</div>`).join('') + '<p><a href="../">회고 읽기</a><a href="../../">모든 작업</a></p>';
 const pages = [...document.querySelectorAll('[data-p]')], navs = [...$('nav').querySelectorAll('a')], groups = [...$('nav').querySelectorAll('div')];
 
-// 오른쪽 눈금 목차
-let marks = [];
-function minimap(sec) {
-  marks = [...sec.querySelectorAll('h1,h2')];
-  $('mini').hidden = marks.length < 3;
-  $('mini').innerHTML = marks.map((m, i) => `<button type="button" data-i="${i}"><span>${m.textContent}</span></button>`).join('');
-  tick();
-}
-function tick() {
-  let k = 0; marks.forEach((m, i) => { if (m.getBoundingClientRect().top < 200) k = i; });
-  if (innerHeight + scrollY > document.documentElement.scrollHeight - 4 && scrollY) k = marks.length - 1;
-  [...$('mini').children].forEach((b, i) => i === k ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
-}
-addEventListener('scroll', tick, { passive: true });
-$('mini').onclick = e => { const b = e.target.closest('button'); if (b) +b.dataset.i ? marks[b.dataset.i].scrollIntoView() : scrollTo(0, 0); };
-
-// 주소의 # 뒤 값으로 페이지를 바꿔요
+// 주소의 # 뒤 값으로 페이지를 바꾼다
 let first = true, last = '';
 function go() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
@@ -175,7 +159,7 @@ function go() {
   document.body.classList.remove('open'); $('mb').setAttribute('aria-expanded', false);
   if (!first) { if (p !== 'flows' || last !== 'flows') scrollTo({ top: 0, behavior: 'instant' }); t.tabIndex = -1; t.focus({ preventScroll: true }); }
   first = false; last = p;
-  minimap(sec); callouts();
+  callouts();
   if (cur && innerWidth > 1000) { const n = $('nav'), y = cur.offsetTop; if (y < n.scrollTop + 40 || y > n.scrollTop + n.clientHeight - 80) n.scrollTop = y - 200; }
 }
 addEventListener('hashchange', go);
@@ -186,7 +170,7 @@ const INDEX = [...NAV.flatMap(([t, l]) => l.filter(x => x[0]).map(x => [x[0], x[
 function find() {
   const q = $('sq').value.trim().toLowerCase();
   const l = q ? INDEX.filter(x => x.join(' ').toLowerCase().includes(q)).slice(0, 12) : [];
-  $('sr').innerHTML = l.map(([h, n, t]) => `<li><a href="#${h}">${n}<small>${t}</small></a></li>`).join('') || (q ? '<li class="no0">맞는 항목이 없어요. 다른 이름이나 번호로 찾아보세요.</li>' : '');
+  $('sr').innerHTML = l.map(([h, n, t]) => `<li><a href="#${h}">${n}<small>${t}</small></a></li>`).join('') || (q ? '<li class="no0">맞는 항목이 없다. 다른 이름이나 번호로 찾을 수 있다.</li>' : '');
 }
 $('sb').onclick = () => { $('sq').value = ''; find(); $('sd').showModal(); };
 $('sq').oninput = find;

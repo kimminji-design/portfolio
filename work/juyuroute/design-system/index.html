@@ -16,46 +16,42 @@
 <header class="top0">
   <a class="brand" href="#home">주유경로 디자인 시스템</a><span class="ver">v1.2</span>
   <nav id="gn" aria-label="대분류"></nav>
-  <div class="r"><button type="button" id="sb"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>검색</button><button type="button" id="mb" aria-expanded="false" aria-controls="nav">메뉴</button></div>
+  <div class="tools"><button type="button" id="sb"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>검색</button><button type="button" id="mb" aria-expanded="false" aria-controls="nav">메뉴</button></div>
 </header>
 <nav id="nav" aria-label="문서 목차"></nav>
-<nav id="mini" aria-label="이 페이지의 목차"></nav>
 <main id="main" tabindex="-1">
 <section data-p="home">
   <h1>주유경로 디자인 시스템</h1>
-  <p class="ld">가는 길에서 실제로 내는 돈이 가장 적은 주유소를 찾는 앱의 UI 기준이에요.<br> 토큰부터 화면 명세와 이벤트까지 한곳에서 확인해요.</p>
+  <p class="ld">실제로 내는 돈이 가장 적은 주유소를 찾는 앱의 UI 기준.</p>
   <div class="banner" id="banner" aria-hidden="true" inert></div>
-  <h2>둘러보기</h2>
   <div class="cards" id="cards"></div>
-  <h2>문서 정보</h2>
-  <table class="stack kv"><tbody><tr><td>작성</td><td>김민지(EndAnd), 프로덕트 디자이너</td></tr><tr><td>문서</td><td>v1.2, 2026-12-24</td></tr><tr><td>앱</td><td>1.1.5, 모바일 웹과 Android</td></tr><tr><td>기준 폭</td><td>360~560px</td></tr></tbody></table>
 </section>
 <section data-p="principles">
-  <h1>원칙과 표기</h1><p class="ld">화면을 만들 때 먼저 확인하는 세 가지 원칙과, 글자를 적는 규칙이에요.</p>
+  <h1>원칙과 표기</h1>
   <ul class="prin">
-    <li><div class="ui"><div class="big3"><b>+3분</b><small>평균보다 ↓5,484원</small></div></div><h2>고를 때 필요한 숫자만</h2><p>계산은 뒤에서 하고, 화면에는 결정에 필요한 값만 보여줘요.</p></li>
-    <li><div class="ui"><div class="mini"><div class="li">유종<em class="bl">휘발유</em></div><div class="li">우회 시간<em>상관없음</em></div></div></div><h2>블루는 아껴서</h2><p>선택값, 카드 할인가, 주요 버튼처럼 시선이 가야 하는 곳에만 써요.</p></li>
-    <li><div class="ui"><div class="snaps"><span style="height:28%">peek</span><span style="height:58%">mid</span><span style="height:92%">full</span></div></div><h2>손을 따라오는 화면</h2><p>시트는 손가락을 1:1로 따라오고, 놓으면 스프링으로 제자리를 찾아요.</p></li>
+    <li><div class="ui"><div class="big3"><b>+3분</b><small>평균보다 ↓5,484원</small></div></div><h2>고를 때 필요한 숫자만</h2><p>계산은 뒤에서 하고, 화면에는 결정에 필요한 값만 보여준다.</p></li>
+    <li><div class="ui"><div class="mini"><div class="li">유종<em class="bl">휘발유</em></div><div class="li">우회 시간<em>상관없음</em></div></div></div><h2>블루는 아껴서</h2><p>선택값, 카드 할인가, 주요 버튼처럼 시선이 가야 하는 곳에만 쓴다.</p></li>
+    <li><div class="ui"><div class="snaps"><span style="height:28%">peek</span><span style="height:58%">mid</span><span style="height:92%">full</span></div></div><h2>손을 따라오는 화면</h2><p>시트는 손가락을 1:1로 따라오고, 놓으면 스프링으로 제자리를 찾는다.</p></li>
   </ul>
   <h2>표기 규칙</h2>
-<table class="stack"><thead><tr><th>표기</th><th>이렇게 써요</th><th>이유</th></tr></thead><tbody>
+<table class="stack"><thead><tr><th>표기</th><th>이렇게 쓴다</th><th>이유</th></tr></thead><tbody>
     <tr><td>가격 출처</td><td>한국석유공사 오피넷</td><td>데이터 이용 조건</td></tr>
-    <tr><td>가격 시점</td><td>12. 24. 오전 06:01 가격 기준</td><td>하루 한 번 갱신하므로 기준 시각을 함께 적어요</td></tr>
-    <tr><td>문체</td><td>경로를 다시 찾아볼게요</td><td>모든 문장은 ‘~해요’체</td></tr>
+    <tr><td>가격 시점</td><td>12. 24. 오전 06:01 가격 기준</td><td>하루 한 번 갱신하므로 기준 시각을 함께 적는다</td></tr>
+    <tr><td>문체</td><td>경로를 다시 찾아볼게요</td><td>앱 안의 모든 문장은 ‘~해요’체</td></tr>
     <tr><td>숫자</td><td>1,654원, +3분, +1.0km</td><td>천 단위 쉼표, 더해지는 값에는 +</td></tr>
-    <tr><td>버튼</td><td>저장, 지우기, 경유 안내</td><td>‘확인’보다 실제 행동을 먼저 써요</td></tr>
+    <tr><td>버튼</td><td>저장, 지우기, 경유 안내</td><td>‘확인’보다 실제 행동을 먼저 쓴다</td></tr>
   </tbody></table>
 </section>
-<section data-p="color"><h1>컬러</h1><p class="ld">토큰마다 라이트와 다크 값을 짝으로 둬요. 왼쪽이 라이트, 오른쪽이 다크예요.</p><div id="colors"></div>
-<h2>글자색 대비</h2><p>화면 배경(--bg) 위에 글자로 쓸 때의 값이에요. 본문 크기에는 4.5 이상을 권해요.</p><div class="ctr" id="ctr"></div>
-<p class="note">--g500은 캡션처럼 보조 정보에만 쓰고, 꼭 읽어야 하는 내용에는 --g600 이상을 써요. --g400은 플레이스홀더와 비활성 상태 전용이에요.</p></section>
-<section data-p="type"><h1>타이포그래피</h1><p class="ld">Pretendard Variable을 써요. 본문 400, 강조 600, 제목과 버튼 700이고 줄은 어절 단위로 바꿔요.</p>
+<section data-p="color"><h1>컬러</h1><p class="ld">토큰마다 라이트와 다크 값을 짝으로 둔다. 왼쪽이 라이트, 오른쪽이 다크다.</p><div id="colors"></div>
+<h2>글자색 대비</h2><p>화면 배경(--bg) 위에 글자로 쓸 때의 값이다. 본문 크기에는 4.5 이상을 권한다.</p><div class="ctr" id="ctr"></div>
+<p class="note">--g500은 캡션처럼 보조 정보에만 쓰고, 꼭 읽어야 하는 내용에는 --g600 이상을 쓴다. --g400은 플레이스홀더와 비활성 상태 전용이다.</p></section>
+<section data-p="type"><h1>타이포그래피</h1><p class="ld">Pretendard Variable을 쓴다. 본문 400, 강조 600, 제목과 버튼 700이고 줄은 어절 단위로 바꾼다.</p>
 <div class="aa"><b>가나다</b><b>1,569원</b></div><div id="types"></div></section>
-<section data-p="space"><h1>간격과 모서리</h1><p class="ld">간격은 4px 단위로 쓰고, 화면 좌우 여백은 20px이에요. 아래 도형은 실제 크기예요.</p><h2>간격</h2><div class="sps" id="sp"></div>
+<section data-p="space"><h1>간격과 모서리</h1><p class="ld">간격은 4px 단위로 쓰고, 화면 좌우 여백은 20px이다. 아래 도형은 실제 크기다.</p><h2>간격</h2><div class="sps" id="sp"></div>
 <h2>모서리</h2><div class="rad"><div><i style="border-radius:12px 0 0"></i><b>12</b>입력 필드, 세그먼트, 경고</div><div><i style="border-radius:16px 0 0"></i><b>16</b>카드, 버튼</div><div><i style="border-radius:24px 0 0"></i><b>24</b>확인 다이얼로그</div><div><i style="border-radius:32px 0 0"></i><b>32</b>바텀시트 위쪽</div></div>
-<h2>아이콘과 누르는 영역</h2><p>아이콘은 24px 라인이 기본이고, 리스트 18px, 칩 안 16px을 써요. 누르는 영역은 최소 36px, 리스트 행은 최소 56px이에요.</p></section>
-<section data-p="motion"><h1>모션</h1><p class="ld">들어올 때는 빠르게 나타나 천천히 멈추고, 나갈 때는 점점 빨라져요.</p>
-<div class="mo"><div class="ui"><div class="dv" id="dv"><div class="dvs"><div class="bs"><u></u><b>정렬</b><div class="li on">추천순</div><div class="li">거리순</div><div class="li">가격순</div></div></div></div></div><div><h2>시트 열고 닫기</h2><p>실제 앱과 같은 곡선과 시간이에요.</p><button type="button" class="pbtn" id="play">시트 닫기</button></div></div>
+<h2>아이콘과 누르는 영역</h2><p>아이콘은 24px 라인이 기본이고, 리스트 18px, 칩 안 16px을 쓴다. 누르는 영역은 최소 36px, 리스트 행은 최소 56px이다.</p></section>
+<section data-p="motion"><h1>모션</h1><p class="ld">들어올 때는 빠르게 나타나 천천히 멈추고, 나갈 때는 점점 빨라진다.</p>
+<div class="mo"><div class="ui"><div class="dv" id="dv"><div class="dvs"><div class="bs"><u></u><b>정렬</b><div class="li on">추천순</div><div class="li">거리순</div><div class="li">가격순</div></div></div></div></div><div><h2>시트 열고 닫기</h2><p>실제 앱과 같은 곡선과 시간이다.</p><button type="button" class="pbtn" id="play">시트 닫기</button></div></div>
 <table class="stack"><thead><tr><th>항목</th><th>값</th><th>쓰는 곳</th></tr></thead><tbody>
     <tr><td>들어올 때</td><td>cubic-bezier(0, 0, .15, 1), 320ms</td><td>시트 열기</td></tr>
     <tr><td>나갈 때</td><td>cubic-bezier(.35, 0, 1, 1), 320ms</td><td>시트 닫기</td></tr>
@@ -66,27 +62,27 @@
     <tr><td>그림자</td><td>0 4px 16px rgba(0,0,0,.18)</td><td>지도 위 장소 카드</td></tr>
     <tr><td>말풍선 그림자</td><td>drop-shadow(0 1px 6px rgba(0,0,0,.2))</td><td>가격 말풍선</td></tr>
   </tbody></table></section>
-<section data-p="components"><h1>컴포넌트</h1><p class="ld">33개를 여섯 묶음으로 나눴어요. 누르면 스펙과 쓰는 규칙, 쓰인 화면을 볼 수 있어요.</p><div id="comps"></div></section>
-<section data-p="ids"><h1>화면 ID 체계</h1><p class="ld">디자인, 개발, 테스트가 같은 이름으로 이야기할 수 있게 상태까지 번호를 붙여요.</p>
+<section data-p="components"><h1>컴포넌트</h1><p class="ld">33개를 여섯 묶음으로 나눴다. 누르면 스펙과 쓰는 규칙, 쓰인 화면을 볼 수 있다.</p><div id="comps"></div></section>
+<section data-p="ids"><h1>화면 ID 체계</h1><p class="ld">디자인, 개발, 테스트가 같은 이름으로 이야기할 수 있게 상태까지 번호를 붙인다.</p>
   <p class="idx"><span>JR<small>주유경로</small></span><i>-</i><span>RT<small>영역</small></span><i>-</i><span>001<small>화면 번호</small></span><i>-</i><span>S20<small>상태</small></span></p>
-  <p>JR-RT-001-S20은 ‘경로 결과 화면에서 주유소를 찾지 못한 상태’예요.</p>
+  <p>JR-RT-001-S20은 ‘경로 결과 화면에서 주유소를 찾지 못한 상태’다.</p>
   <div class="two">
     <table><thead><tr><th>영역 코드</th><th>영역</th><th>화면 수</th></tr></thead><tbody id="areas"></tbody></table>
     <div><table><thead><tr><th>상태 코드</th><th>뜻</th></tr></thead><tbody id="states"></tbody></table>
     <table><thead><tr><th>등급</th><th>기준</th></tr></thead><tbody><tr><td>A</td><td>GA4 퍼널 4단계가 지나가는 화면</td></tr><tr><td>B</td><td>핵심 흐름을 돕거나 복구하는 화면</td></tr><tr><td>C</td><td>설정, 안내, 공통 화면</td></tr></tbody></table></div>
   </div>
-  <ul><li>한 번 붙인 번호는 다시 쓰지 않아요. 화면이 없어지면 번호도 비워 둬요.</li><li>같은 화면에서 내용만 바뀌면 새 번호 대신 상태 코드를 붙여요.</li><li>테마 차이는 ID로 나누지 않아요.</li></ul>
+  <ul><li>한 번 붙인 번호는 다시 쓰지 않는다. 화면이 없어지면 번호도 비워 둔다.</li><li>같은 화면에서 내용만 바뀌면 새 번호 대신 상태 코드를 붙인다.</li><li>테마 차이는 ID로 나누지 않는다.</li></ul>
 </section>
-<section data-p="ia" class="wd"><h1>정보 구조</h1><p class="ld">메인에서 두 단계 안에 결과가 나오도록 경로 찾기를 맨 앞에 뒀어요. 어두운 칸이 핵심 흐름이에요.</p><div class="scr" tabindex="0" role="region" aria-label="정보 구조 트리"><div class="ia" id="iat"></div></div><p class="note">주유소 상세는 경로 결과, 지도, 즐겨찾기, 알림이 함께 쓰는 화면이라 한 곳에만 번호를 붙였어요.</p></section>
-<section data-p="screens" class="wd"><h1>화면 목록</h1><p class="ld">화면을 누르면 목적, 진입과 이동, 상태, 규칙, 이벤트를 볼 수 있어요.</p><div class="filt"><label class="sr" for="q">화면 검색</label><input id="q" type="search" placeholder="화면 이름, ID, 컴포넌트 번호"><div class="sg" id="vw" role="group" aria-label="보기 방식"><button type="button" data-v="g" aria-pressed="true">화면</button><button type="button" data-v="t" aria-pressed="false">표</button></div></div><div class="tabs" id="af" role="group" aria-label="영역"></div><p id="cnt" aria-live="polite"></p><div id="rows"></div></section>
-<section data-p="flows" class="wd"><h1>유저 플로우</h1><p class="ld">사용자의 행동마다 화면, 시스템이 하는 일, 예외, 이벤트를 함께 적었어요.</p><div class="tabs" id="ft" role="group" aria-label="흐름 고르기"></div><div id="fl"></div></section>
-<section data-p="events"><h1>이벤트 사전</h1><p class="ld">북극성 지표는 주간 navi_send 횟수예요. 앞의 네 이벤트가 퍼널이고, 나머지는 막히는 이유를 찾는 데 써요.</p><ol class="fun" id="fun"></ol><div class="scr"><table class="evt"><thead><tr><th>이벤트</th><th>보내는 때</th><th>화면</th><th>파라미터</th></tr></thead><tbody id="ev"></tbody></table></div><p class="note">현재 위치, 주소, 검색어 원문, 목표 가격, 메모는 보내지 않아요. 검색은 글자 수(query_len)만 기록해요.</p></section>
-<section data-p="log"><h1>변경 이력</h1><p class="ld">버전마다 바뀐 내용을 기록해요.</p>
+<section data-p="ia" class="wd"><h1>정보 구조</h1><p class="ld">메인에서 두 단계 안에 결과가 나오도록 경로 찾기를 맨 앞에 뒀다. 어두운 칸이 핵심 흐름이다.</p><div class="scr" tabindex="0" role="region" aria-label="정보 구조 트리"><div class="ia" id="iat"></div></div><p class="note">주유소 상세는 경로 결과, 지도, 즐겨찾기, 알림이 함께 쓰는 화면이라 한 곳에만 번호를 붙였다.</p></section>
+<section data-p="screens" class="wd"><h1>화면 목록</h1><p class="ld">화면을 누르면 목적, 진입과 이동, 상태, 규칙, 이벤트를 볼 수 있다.</p><div class="filt"><label class="sr" for="q">화면 검색</label><input id="q" type="search" placeholder="화면 이름, ID, 컴포넌트 번호"><div class="sg" id="vw" role="group" aria-label="보기 방식"><button type="button" data-v="g" aria-pressed="true">화면</button><button type="button" data-v="t" aria-pressed="false">표</button></div></div><div class="tabs" id="af" role="group" aria-label="영역"></div><p id="cnt" aria-live="polite"></p><div id="rows"></div></section>
+<section data-p="flows" class="wd"><h1>유저 플로우</h1><p class="ld">사용자의 행동마다 화면, 시스템이 하는 일, 예외, 이벤트를 함께 적었다.</p><div class="tabs" id="ft" role="group" aria-label="흐름 고르기"></div><div id="fl"></div></section>
+<section data-p="events"><h1>이벤트 사전</h1><p class="ld">북극성 지표는 주간 navi_send 횟수다. 앞의 네 이벤트가 퍼널이고, 나머지는 막히는 이유를 찾는 데 쓴다.</p><ol class="fun" id="fun"></ol><div class="scr"><table class="evt"><thead><tr><th>이벤트</th><th>보내는 때</th><th>화면</th><th>파라미터</th></tr></thead><tbody id="ev"></tbody></table></div><p class="note">현재 위치, 주소, 검색어 원문, 목표 가격, 메모는 보내지 않는다. 검색은 글자 수(query_len)만 기록한다.</p></section>
+<section data-p="log"><h1>변경 이력</h1>
   <table class="stack"><thead><tr><th>버전</th><th>날짜</th><th>바뀐 내용</th></tr></thead><tbody>
     <tr><td>v1.2</td><td>2026-12-24</td><td>화면 ID에 상태 코드와 등급 추가. 일시적인 오류 화면(JR-CM-005) 추가. 화면별 명세와 분기 추가. 가격 요약(C-21)과 이벤트 사전을 앱 1.1.5에 맞춰 수정</td></tr>
     <tr><td>v1.1</td><td>2026-12-24</td><td>회색 팔레트를 쿨 그레이로 교체. 다크 카드 테두리 5%에서 2.5%로 변경</td></tr>
   </tbody></table>
-  <p class="note">화면 캡처는 2026년 12월 24일 앱에서 찍었어요. 테스트 환경이라 지도 타일은 비어 있어요. 가격 출처: 한국석유공사 오피넷</p>
+  <p class="note">앱 1.1.5, 기준 폭 360~560px. 화면 캡처는 2026년 12월 24일 앱에서 찍었다. 테스트 환경이라 지도 타일은 비어 있다. 가격 출처: 한국석유공사 오피넷</p>
 </section>
 <section data-p="detail" id="detail"></section>
 </main>

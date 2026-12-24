@@ -37,14 +37,14 @@ function draw() {
     s.li.querySelector('em').textContent = won(real);
     rank.append(s.li);
   });
-  // 순서가 바뀐 줄만 원래 자리에서 새 자리로 움직여요
+  // 순서가 바뀐 줄만 원래 자리에서 새 자리로 움직인다
   if (!still.matches) items.forEach(s => {
     const d = before.get(s) - s.li.getBoundingClientRect().top;
     if (d && before.get(s)) s.li.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0,0,.15,1)' });
   });
   lim.style.setProperty('--p', max / lim.max * 100 + '%');
   document.getElementById('limv').textContent = max ? max + '분까지' : '돌아가지 않기';
-  document.getElementById('say').textContent = `${list[0].s.name}가 가장 덜 내요`;
+  document.getElementById('say').textContent = `가장 적게 내는 곳은 ${list[0].s.name}`;
 }
 lim.addEventListener('input', draw);
 card.addEventListener('change', draw);
