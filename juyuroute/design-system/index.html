@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주유경로 디자인 시스템 | 김민지</title>
+<meta name="description" content="주유경로의 파운데이션, 컴포넌트 33개, 화면 34개 명세, 정보 구조, 유저 플로우, GA4 이벤트를 모은 문서">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="ds.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<aside>
+  <a class="logo" href="#top">주유경로<small>디자인 시스템 v1.2</small></a>
+  <nav aria-label="문서 목차">
+    <a href="#principles">원칙과 표기</a>
+    <b>파운데이션</b><a href="#color">컬러</a><a href="#type">타이포그래피</a><a href="#space">간격과 모서리</a><a href="#motion">모션과 그림자</a>
+    <b>컴포넌트</b><span id="cnav"></span>
+    <b>화면 설계</b><a href="#ids">화면 ID 체계</a><a href="#ia">정보 구조</a><a href="#screens">화면 목록</a><a href="#flows">유저 플로우</a><a href="#events">이벤트 사전</a>
+    <b>기록</b><a href="#log">변경 이력</a>
+  </nav>
+  <p><a href="../">제작 회고</a><a href="../../">포트폴리오</a></p>
+</aside>
+
+<main id="main">
+<header id="top">
+  <h1>주유경로 디자인 시스템</h1>
+  <p>가는 길에서 실제로 내는 돈이 가장 적은 주유소를 찾는 앱의 UI 기준이에요. 토큰부터 화면 명세와 이벤트까지 한곳에서 확인해요.</p>
+  <dl>
+    <div><dt>작성</dt><dd>김민지, 프로덕트 디자인</dd></div>
+    <div><dt>문서</dt><dd>v1.2, 2026-12-24</dd></div>
+    <div><dt>앱</dt><dd>1.1.5</dd></div>
+    <div><dt>플랫폼</dt><dd>모바일 웹, Android(Capacitor)</dd></div>
+    <div><dt>기준 폭</dt><dd>360~560px</dd></div>
+  </dl>
+</header>
+
+<section id="principles">
+  <h2>원칙과 표기</h2>
+  <div class="prin">
+    <div><h3>고를 때 필요한 숫자만</h3><p>계산은 뒤에서 하고, 화면에는 ‘+3분’, ‘평균보다 n원 아껴요’처럼 결정에 필요한 값만 보여줘요.</p></div>
+    <div><h3>블루는 아껴서</h3><p>선택값, 카드 할인가, 주요 버튼처럼 시선이 가야 하는 곳에만 써요.</p></div>
+    <div><h3>손을 따라오는 화면</h3><p>시트는 손가락을 1:1로 따라오고, 놓으면 스프링으로 제자리를 찾아요. 동작 줄이기 설정을 따라요.</p></div>
+  </div>
+  <table class="stack"><thead><tr><th>표기</th><th>이렇게 써요</th><th>이유</th></tr></thead><tbody>
+    <tr><td>가격 출처</td><td>한국석유공사 오피넷</td><td>데이터 이용 조건</td></tr>
+    <tr><td>가격 시점</td><td>12. 24. 오전 06:01 가격 기준</td><td>하루 한 번 갱신하므로 기준 시각을 함께 적어요</td></tr>
+    <tr><td>문체</td><td>경로를 다시 찾아볼게요</td><td>모든 문장은 ‘~해요’체</td></tr>
+    <tr><td>숫자</td><td>1,654원, +3분, +1.0km</td><td>천 단위 쉼표, 더해지는 값에는 +</td></tr>
+    <tr><td>버튼</td><td>저장, 지우기, 경유 안내</td><td>‘확인’보다 실제 행동을 먼저 써요</td></tr>
+  </tbody></table>
+</section>
+
+<section id="color">
+  <h2>컬러</h2>
+  <p>테마는 자동, 라이트, 다크 세 가지예요. 대비는 화면 배경(--bg) 위에 글자로 쓸 때의 값이고, 본문 크기에는 4.5 이상을 권해요.</p>
+  <div class="scroll"><table><thead><tr><th>토큰</th><th>라이트</th><th>다크</th><th>쓰는 곳</th><th>대비(라이트, 다크)</th></tr></thead><tbody id="colors"></tbody></table></div>
+  <p class="note">--g500은 라이트에서 3.0이라 캡션처럼 보조 정보에만 쓰고, 꼭 읽어야 하는 내용에는 --g600 이상을 써요. --g400은 플레이스홀더와 비활성 상태 전용이에요.</p>
+</section>
+
+<section id="type">
+  <h2>타이포그래피</h2>
+  <p>Pretendard Variable을 써요. 자간은 0, 줄바꿈은 어절 단위예요. 굵기는 본문 400, 강조 600, 제목과 버튼 700이에요.</p>
+  <div class="types">
+    <p><span style="font:700 24px/32px var(--ff)">어디로 가세요?</span><small>t9, 24/32, 메인 제목</small></p>
+    <p><span style="font:700 20px/27px var(--ff)">정렬 기준</span><small>t7, 20/27, 시트 제목</small></p>
+    <p><span style="font:600 18px/24px var(--ff)">가는 길 주유소 찾기</span><small>t6, 18/24, 장소명과 버튼</small></p>
+    <p><span style="font:400 16px/22px var(--ff)">더 돌아가도 되는 시간</span><small>t5, 16/22, 본문과 리스트</small></p>
+    <p><span style="font:400 14px/19px var(--ff)">카드 할인가를 반영해 보여줘요</span><small>t4, 14/19, 설명과 토스트</small></p>
+    <p><span style="font:400 13px/18px var(--ff)">부산 해운대구 · +3분 · +1.0km</span><small>t3, 13/18, 캡션과 메타</small></p>
+  </div>
+</section>
+
+<section id="space">
+  <h2>간격과 모서리</h2>
+  <p>간격은 4px 단위로 쓰고, 화면 좌우 여백은 20px이에요. 막대와 모서리는 실제 크기예요.</p>
+  <div class="two"><div id="sp"></div><div class="rad"><span style="border-radius:12px">12<small>입력 필드, 세그먼트, 경고</small></span><span style="border-radius:16px">16<small>카드, 버튼</small></span><span style="border-radius:24px">24<small>확인 다이얼로그</small></span><span style="border-radius:32px 32px 0 0">32<small>바텀시트 위쪽</small></span></div></div>
+</section>
+
+<section id="motion">
+  <h2>모션과 그림자</h2>
+  <table class="stack"><thead><tr><th>항목</th><th>값</th><th>쓰는 곳</th></tr></thead><tbody>
+    <tr><td>들어올 때</td><td>cubic-bezier(0, 0, .15, 1), 320ms</td><td>시트 열기</td></tr>
+    <tr><td>나갈 때</td><td>cubic-bezier(.35, 0, 1, 1), 320ms</td><td>시트 닫기</td></tr>
+    <tr><td>시트 끌기</td><td>손가락 1:1, 스프링 감쇠 0.8, 40px 넘으면 한 단계</td><td>경로 결과, 주유소 상세</td></tr>
+    <tr><td>스크롤 끝</td><td>최대 120px 늘어난 뒤 0.5초 동안 복귀</td><td>모든 목록</td></tr>
+    <tr><td>동작 줄이기</td><td>prefers-reduced-motion이면 바로 전환</td><td>모든 전환</td></tr>
+    <tr><td>진동</td><td>길게 누를 때만</td><td>지도에서 위치 고르기, 순서 바꾸기</td></tr>
+    <tr><td>그림자</td><td>0 4px 16px rgba(0,0,0,.18)</td><td>지도 위 장소 카드</td></tr>
+    <tr><td>말풍선 그림자</td><td>drop-shadow(0 1px 6px rgba(0,0,0,.2))</td><td>가격 말풍선</td></tr>
+  </tbody></table>
+  <p>아이콘은 24px 라인이 기본이고, 리스트 18px, 칩 안 16px을 써요. 누르는 영역은 최소 36px, 리스트 행은 최소 56px이에요.</p>
+</section>
+
+<section id="components">
+  <div class="h"><h2>컴포넌트</h2><div class="sw" role="group" aria-label="견본 테마"><button type="button" data-t="light" aria-pressed="true">라이트</button><button type="button" data-t="dark" aria-pressed="false">다크</button></div></div>
+  <p>앱 코드의 클래스 이름과 함께 정리했어요. 화면 ID를 누르면 쓰인 화면을 볼 수 있어요.</p>
+  <div id="comps"></div>
+</section>
+
+<section id="ids">
+  <h2>화면 ID 체계</h2>
+  <p class="idx"><span>JR<small>주유경로</small></span><i>-</i><span>RT<small>영역</small></span><i>-</i><span>001<small>화면 번호</small></span><i>-</i><span>S20<small>상태</small></span></p>
+  <p>JR-RT-001-S20은 ‘경로 결과 화면에서 주유소를 찾지 못한 상태’예요. 디자인, 개발, 테스트가 같은 이름으로 이야기할 수 있게 상태까지 번호를 붙여요.</p>
+  <div class="two">
+    <table><thead><tr><th>영역 코드</th><th>영역</th><th>화면 수</th></tr></thead><tbody id="areas"></tbody></table>
+    <div><table><thead><tr><th>상태 코드</th><th>뜻</th></tr></thead><tbody id="states"></tbody></table>
+    <table><thead><tr><th>등급</th><th>기준</th></tr></thead><tbody><tr><td>A</td><td>GA4 퍼널 4단계가 지나가는 화면</td></tr><tr><td>B</td><td>핵심 흐름을 돕거나 복구하는 화면</td></tr><tr><td>C</td><td>설정, 안내, 공통 화면</td></tr></tbody></table></div>
+  </div>
+  <ul><li>한 번 붙인 번호는 다시 쓰지 않아요. 화면이 없어지면 번호도 비워 둬요.</li><li>같은 화면에서 내용만 바뀌면 새 번호 대신 상태 코드를 붙여요.</li><li>테마 차이는 ID로 나누지 않아요.</li></ul>
+</section>
+
+<section id="ia">
+  <h2>정보 구조</h2>
+  <p>메인에서 두 단계 안에 결과가 나오도록 경로 찾기를 맨 앞에 뒀어요. 주유소 상세는 경로 결과, 지도, 즐겨찾기, 알림이 함께 쓰는 화면이라 한 곳에만 번호를 붙였어요.</p>
+  <div class="ia" id="iat"></div>
+</section>
+
+<section id="screens">
+  <h2>화면 목록</h2>
+  <p>화면을 누르면 캡처와 함께 목적, 진입과 이탈, 상태, 규칙, 이벤트를 볼 수 있어요.</p>
+  <div class="filt"><label class="sr" for="q">화면 검색</label><input id="q" type="search" placeholder="화면 이름, ID, 컴포넌트 번호"><div id="af" role="group" aria-label="영역"></div></div>
+  <p id="cnt" aria-live="polite"></p>
+  <div class="scroll"><table class="list"><thead><tr><th>화면 ID</th><th>화면명</th><th>IA</th><th>유형</th><th>등급</th><th>상태</th><th>이벤트</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<section id="flows">
+  <h2>유저 플로우</h2>
+  <p>한 단계를 사용자, 화면, 시스템, 분기로 나눠 적었어요. 옆으로 밀어서 다음 단계를 볼 수 있어요.</p>
+  <div id="fl"></div>
+</section>
+
+<section id="events">
+  <h2>이벤트 사전</h2>
+  <p>북극성 지표는 주간 navi_send 횟수예요. 앞의 네 이벤트가 퍼널이고, 나머지는 막히는 이유를 찾는 데 써요.</p>
+  <div class="scroll"><table><thead><tr><th>이벤트</th><th>보내는 때</th><th>화면</th><th>파라미터</th></tr></thead><tbody id="ev"></tbody></table></div>
+  <p class="note">현재 위치, 주소, 검색어 원문, 목표 가격, 메모는 보내지 않아요. 검색은 글자 수(query_len)만 기록해요.</p>
+</section>
+
+<section id="log">
+  <h2>변경 이력</h2>
+  <table class="stack"><thead><tr><th>버전</th><th>날짜</th><th>바뀐 내용</th></tr></thead><tbody>
+    <tr><td>v1.2</td><td>2026-12-24</td><td>화면 ID에 상태 코드와 등급 추가. 일시적인 오류 화면(JR-CM-005) 추가. 화면별 명세와 분기 추가. 가격 요약(C-21)과 이벤트 사전을 앱 1.1.5에 맞춰 수정</td></tr>
+    <tr><td>v1.1</td><td>2026-12-24</td><td>회색 팔레트를 쿨 그레이로 교체. 다크 카드 테두리 5%에서 2.5%로 변경</td></tr>
+  </tbody></table>
+  <p class="note">화면 캡처는 2026년 12월 24일 앱에서 찍었어요. 테스트 환경이라 지도 타일은 비어 있어요. 가격 출처: 한국석유공사 오피넷</p>
+</section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt"><div id="db"></div></dialog>
+<script src="data.js"></script>
+<script src="ds.js"></script>
+</body>
+</html>

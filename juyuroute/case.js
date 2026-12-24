@@ -1,0 +1,35 @@
+// 2026-12-24 앱 검색 결과(광안리해수욕장 → 김해국제공항, 휘발유 5만원). 카드 할인은 GS칼텍스 10%.
+const AMOUNT = 50000, KM_PER_L = 12;
+const stations = [
+  { name: '명성주유소', price: 1744, min: 5, km: 0.2, gs: true },
+  { name: '도매주유소', price: 1754, min: 6, km: 1.4, gs: true },
+  { name: '김해공항주유소', price: 1769, min: 3, km: 0.8, gs: true },
+  { name: '젤코바', price: 1754, min: 4, km: 0 },
+  { name: '우경주유소', price: 1749, min: 10, km: 1.1 },
+  { name: '진성3주유소', price: 1749, min: 7, km: 1.3 },
+  { name: '사랑드림주유소', price: 1785, min: 0, km: 0 },
+  { name: '가야대로주유소', price: 1749, min: 11, km: 0 },
+  { name: '태화주유소', price: 1749, min: 16, km: 0.1 },
+];
+const lim = document.getElementById('lim'), card = document.getElementById('card');
+const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+
+// 실질 단가 = (주유 금액 + 우회 연료비 − 카드 할인) ÷ 주유량
+function perLiter(s) {
+  const liters = AMOUNT / s.price;
+  const detour = s.km / KM_PER_L * s.price;
+  const discount = card.checked && s.gs ? AMOUNT * 0.1 : 0;
+  return (AMOUNT + detour - discount) / liters;
+}
+function draw() {
+  const max = +lim.value;
+  const list = stations.map(s => ({ ...s, real: perLiter(s), ok: s.min <= max }))
+    .sort((a, b) => b.ok - a.ok || a.real - b.real);
+  document.getElementById('limv').textContent = max ? max + '분까지' : '돌아가지 않기';
+  document.getElementById('rank').innerHTML = list.map((s, i) =>
+    `<li class="${s.ok ? '' : 'out'}${i ? '' : ' top'}"><span>${s.name}<small>+${s.min}분, +${s.km.toFixed(1)}km${s.ok ? '' : ', 시간 초과'}</small></span><b>${won(s.real)}<small>리터당 ${won(s.price)}</small></b></li>`).join('');
+  document.getElementById('say').textContent = `${list[0].name}가 가장 덜 내요. 리터당 실질 ${won(list[0].real)}이에요.`;
+}
+lim.addEventListener('input', draw);
+card.addEventListener('change', draw);
+draw();
