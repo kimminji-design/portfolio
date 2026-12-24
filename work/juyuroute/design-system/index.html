@@ -8,33 +8,34 @@
 <link rel="icon" type="image/png" href="../../endand.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../../site.css">
-<link rel="stylesheet" href="specimen.css">
 <link rel="stylesheet" href="ds.css">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top0">
-  <a class="brand" href="#home">주유경로 디자인 시스템</a><span class="ver">v1.2</span>
+  <div class="bb"><a class="brand" href="#home">주유경로 디자인 시스템</a><span class="ver">v1.3</span></div>
   <nav id="gn" aria-label="대분류"></nav>
   <div class="tools"><button type="button" id="sb"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>검색</button><button type="button" id="mb" aria-expanded="false" aria-controls="nav">메뉴</button></div>
 </header>
 <nav id="nav" aria-label="문서 목차"></nav>
 <main id="main" tabindex="-1">
+
 <section data-p="home">
-  <h1>주유경로 디자인 시스템</h1>
-  <p class="ld">경로 검색부터 주유소 비교, 내비게이션 전송까지 주유경로의 화면 구성과 동작을 정리했다.</p>
+  <div class="hh"><h1>주유경로 디자인 시스템</h1><p>경로 검색부터 주유소 비교, 내비게이션 전송까지 주유경로의 화면 구성과 동작을 정리했다. 기능을 먼저 만든 뒤 앱 1.1.5에 들어 있는 값을 기준으로 정리한 문서다.</p></div>
   <img class="banner" src="art/cover.svg" width="1200" height="600" alt="">
   <div class="cards" id="cards"></div>
+  <p class="more0"><a href="../">회고 읽기</a><a href="../../">모든 작업</a></p>
 </section>
+
 <section data-p="principles">
   <h1>원칙과 표기</h1>
-  <ul class="prin">
-    <li><img src="art/p1.svg" width="400" height="280" alt=""><h2>고를 때 필요한 숫자만</h2><p>계산은 뒤에서 하고, 화면에는 결정에 필요한 값만 보여준다.</p></li>
-    <li><img src="art/p2.svg" width="400" height="280" alt=""><h2>강조색 사용 기준</h2><p>선택값, 카드 할인가, 주요 버튼처럼 시선이 가야 하는 곳에만 쓴다.</p></li>
-    <li><img src="art/p3.svg" width="400" height="280" alt=""><h2>시트의 드래그 동작</h2><p>시트는 손가락을 1:1로 따라오고, 놓으면 스프링으로 제자리를 찾는다.</p></li>
-  </ul>
+  <div class="prin">
+    <div class="w"><img src="art/p1.webp" width="1880" height="840" alt="검색 한 번에 모은 주유소 407곳의 가격이 회색으로 깔려 있고, 추천한 1,744원만 파란 말풍선으로 떠 있다."><h2>고를 때 필요한 숫자만</h2><p>경로 주변 407곳의 가격을 모아 돌아가는 비용과 카드 할인까지 계산하지만, 화면에는 비교에 필요한 값만 남긴다. 리터당 가격은 1,735원이 가장 낮아도 계산한 결과에 따라 1,744원인 주유소를 추천한다.</p></div>
+    <div><img loading="lazy" src="art/p2.webp" width="920" height="920" alt="메인 화면을 회색으로 바꾸고 선택한 조건값과 주요 버튼만 파란색으로 남긴 모습"><h2>강조색은 결정에만</h2><p>고른 값, 카드 할인을 반영한 가격, 주요 버튼처럼 시선이 가야 하는 곳에만 블루를 쓴다.</p></div>
+    <div><img loading="lazy" src="art/p3.webp" width="920" height="920" alt="시트의 위치를 1/60초 간격으로 겹쳐 그린 선. 멈추는 자리에 가까울수록 선이 촘촘하다."><h2>손을 따라오는 시트</h2><p>시트는 손가락을 1:1로 따라오고, 놓으면 그 속도를 이어받아 가까운 단계에서 멈춘다. 그림은 1/60초마다의 위치를 겹친 것이다.</p></div>
+  </div>
   <h2>표기 규칙</h2>
-<table class="stack"><thead><tr><th>표기</th><th>이렇게 쓴다</th><th>이유</th></tr></thead><tbody>
+  <table class="stack"><thead><tr><th>표기</th><th>이렇게 쓴다</th><th>이유</th></tr></thead><tbody>
     <tr><td>가격 출처</td><td>한국석유공사 오피넷</td><td>데이터 이용 조건</td></tr>
     <tr><td>가격 시점</td><td>12. 24. 오전 06:01 가격 기준</td><td>하루 한 번 갱신하므로 기준 시각을 함께 적는다</td></tr>
     <tr><td>문체</td><td>경로를 다시 찾아볼게요</td><td>앱 안의 모든 문장은 ‘~해요’체</td></tr>
@@ -42,28 +43,66 @@
     <tr><td>버튼</td><td>저장, 지우기, 경유 안내</td><td>‘확인’보다 실제 행동을 먼저 쓴다</td></tr>
   </tbody></table>
 </section>
-<section data-p="color"><h1>컬러</h1><p class="ld">토큰마다 라이트와 다크 값을 짝으로 둔다. 왼쪽이 라이트, 오른쪽이 다크다.</p><div id="colors"></div>
-<h2>글자색 대비</h2><p>화면 배경(--bg) 위에 글자로 쓸 때의 값이다. 본문 크기에는 4.5 이상을 권한다.</p><div class="ctr" id="ctr"></div>
-<p class="note">--g500은 캡션처럼 보조 정보에만 쓰고, 꼭 읽어야 하는 내용에는 --g600 이상을 쓴다. --g400은 플레이스홀더와 비활성 상태 전용이다.</p></section>
-<section data-p="type"><h1>타이포그래피</h1><p class="ld">Pretendard Variable을 쓴다. 본문 400, 강조 600, 제목과 버튼 700이고 줄은 어절 단위로 바꾼다.</p>
-<div class="aa"><b>가나다</b><b>1,569원</b></div><div id="types"></div></section>
-<section data-p="space"><h1>간격과 모서리</h1><p class="ld">간격은 4px 단위로 쓰고, 화면 좌우 여백은 20px이다. 아래 도형은 실제 크기다.</p><h2>간격</h2><div class="sps" id="sp"></div>
-<h2>모서리</h2><div class="rad"><div><i style="border-radius:12px 0 0"></i><b>12</b>입력 필드, 세그먼트, 경고</div><div><i style="border-radius:16px 0 0"></i><b>16</b>카드, 버튼</div><div><i style="border-radius:24px 0 0"></i><b>24</b>확인 다이얼로그</div><div><i style="border-radius:32px 0 0"></i><b>32</b>바텀시트 위쪽</div></div>
-<h2>아이콘과 누르는 영역</h2><p>아이콘은 24px 라인이 기본이고, 리스트 18px, 칩 안 16px을 쓴다. 누르는 영역은 최소 36px, 리스트 행은 최소 56px이다.</p></section>
-<section data-p="motion"><h1>모션</h1><p class="ld">들어올 때는 빠르게 나타나 천천히 멈추고, 나갈 때는 점점 빨라진다.</p>
-<div class="mo"><div class="ui"><div class="dv" id="dv"><div class="dvs"><div class="bs"><u></u><b>정렬</b><div class="li on">추천순</div><div class="li">거리순</div><div class="li">가격순</div></div></div></div></div><div><h2>시트 열고 닫기</h2><p>실제 앱과 같은 곡선과 시간이다.</p><button type="button" class="pbtn" id="play">시트 닫기</button></div></div>
-<table class="stack"><thead><tr><th>항목</th><th>값</th><th>쓰는 곳</th></tr></thead><tbody>
-    <tr><td>들어올 때</td><td>cubic-bezier(0, 0, .15, 1), 320ms</td><td>시트 열기</td></tr>
-    <tr><td>나갈 때</td><td>cubic-bezier(.35, 0, 1, 1), 320ms</td><td>시트 닫기</td></tr>
-    <tr><td>시트 끌기</td><td>손가락 1:1, 스프링 감쇠 0.8, 40px 넘으면 한 단계</td><td>경로 결과, 주유소 상세</td></tr>
+
+<section data-p="color">
+  <h1>컬러</h1><p class="ld">토큰마다 라이트와 다크 값을 짝으로 둔다. 그림의 위쪽이 라이트, 아래쪽이 다크 값이다.</p>
+  <h2>브랜드</h2><div class="ramp br" id="cb"></div>
+  <h2>회색</h2><div class="ramp gy" id="cg"></div>
+  <p class="note">차가운 회색 10단계로 글자와 선, 면을 나눈다. 다크 테마에서는 순서를 뒤집어 같은 역할을 맡긴다.</p>
+  <h2>배경과 면</h2><div class="sf" id="cs"></div>
+  <p class="note">위로 올라온 면일수록 밝게 둔다. 라이트 테마의 토스트만 어두운 면을 쓴다.</p>
+  <h2>상태와 아이콘</h2><div class="ramp ss" id="ct"></div>
+  <div class="fh"><h2>화면에 쓰인 모습</h2><div class="tb" role="group" aria-label="그림 테마"></div></div><div id="cu"></div>
+  <h2>토큰</h2><div class="scr" tabindex="0" role="region" aria-label="컬러 토큰 표"><table class="tok"><thead><tr><th>토큰</th><th>라이트</th><th>다크</th><th>쓰는 곳</th></tr></thead><tbody id="ck"></tbody></table></div>
+  <h2>글자색 대비</h2><p>화면 배경(--bg) 위에 글자로 쓸 때의 값이다. 본문 크기에는 4.5 이상을 권한다.</p><div class="ctr" id="ctr"></div>
+  <p class="note">--g500은 캡션처럼 보조 정보에만 쓰고, 꼭 읽어야 하는 내용에는 --g600 이상을 쓴다. --g400은 플레이스홀더와 비활성 상태 전용이다.</p>
+</section>
+
+<section data-p="type">
+  <h1>타이포그래피</h1><p class="ld">Pretendard Variable을 쓴다. 본문은 400, 강조는 600, 제목과 버튼은 700이고 줄은 어절 단위로 바꾼다.</p>
+  <div class="aa" aria-hidden="true"><b>1,744원</b><p><span>가는 길 주유소<small>400</small></span><span>가는 길 주유소<small>600</small></span><span>가는 길 주유소<small>700</small></span></p></div>
+  <h2>크기</h2><div id="types"></div>
+  <div class="fh"><h2>화면에 쓰인 모습</h2><div class="tb" role="group" aria-label="그림 테마"></div></div><div id="tu"></div>
+</section>
+
+<section data-p="space">
+  <h1>간격과 모서리</h1><p class="ld">간격은 4px 단위로 쓰고, 화면 좌우 여백은 20px이다.</p>
+  <div class="scr" tabindex="0" role="region" aria-label="주유소 행의 간격"><div class="red" id="red"></div></div>
+  <p class="note">주유소 행의 높이는 99px이고, 로고와 글자 사이는 8px이다.</p>
+  <h2>간격</h2><div class="sps" id="sp"></div>
+  <h2>모서리</h2><div class="rad" id="rad"></div>
+  <p class="note">면이 클수록 모서리를 둥글게 한다. 그림은 여섯 값을 같은 비율로 키웠다.</p>
+  <h2>누르는 높이</h2><div class="hts" id="hts"></div>
+  <p class="note">주요 버튼과 경로 행은 56px, 목록 위의 필터 칩은 32px이다. 그림은 실제 크기다.</p>
+</section>
+
+<section data-p="motion">
+  <h1>모션</h1><p class="ld">손으로 끄는 시트에는 스프링을, 누르면 열리는 화면에는 정해 둔 곡선을 쓴다.</p>
+  <div class="demo">
+    <div class="dp"><div class="dv" id="dv"><div class="in"><img src="cmp/sheet-map.webp" width="780" height="1688" alt="" draggable="false"><div class="sh" id="sh"><img src="cmp/sheet-list.webp" width="780" height="1672" alt="" draggable="false"></div><img class="hd" src="cmp/sheet-map.webp" width="780" height="1688" alt="" draggable="false"></div></div></div>
+    <div class="dt"><h2>시트 끌기</h2><p>경로 결과 화면에 앱의 스프링 값을 그대로 넣었다. 시트를 끌거나 튕기면 놓은 속도로 멈출 곳을 예측해 가장 가까운 단계로 간다.</p>
+      <div class="sg" id="stp" role="group" aria-label="시트 단계"><button type="button" data-k="min">min</button><button type="button" data-k="peek">peek</button><button type="button" data-k="full">full</button></div>
+      <dl class="spec"><div><dt>시트 높이</dt><dd id="lh"></dd></div><div><dt>놓은 속도</dt><dd id="lv">0px/s</dd></div><div><dt>감쇠</dt><dd id="lz">1</dd></div></dl></div>
+  </div>
+  <p class="note">지도 자리는 지도 타일 대신 검색 기록의 주유소 위치와 경로만 점과 선으로 표시했다. 가격 출처: 한국석유공사 오피넷</p>
+  <h2>열고 닫는 곡선</h2><div class="cur" id="cur"></div>
+  <h2>값</h2>
+  <table class="stack"><thead><tr><th>항목</th><th>값</th><th>쓰는 곳</th></tr></thead><tbody>
+    <tr><td>들어올 때</td><td>cubic-bezier(0, 0, .15, 1), 0.32초</td><td>시트와 화면 열기</td></tr>
+    <tr><td>나갈 때</td><td>cubic-bezier(.35, 0, 1, 1), 0.32초</td><td>시트와 화면 닫기</td></tr>
+    <tr><td>시트 스프링</td><td>응답 0.3초, 감쇠 1. 300px/s보다 빠르게 놓으면 감쇠 0.8</td><td>끌어올리는 시트</td></tr>
+    <tr><td>단계 이동</td><td>40px 넘게 끌거나 500px/s보다 빠르게 튕기면 한 단계</td><td>끌어올리는 시트</td></tr>
+    <tr><td>누름</td><td>97% 크기, 0.1초. 기본 버튼과 칩은 0.15초</td><td>누를 수 있는 모든 요소</td></tr>
     <tr><td>스크롤 끝</td><td>최대 120px 늘어난 뒤 0.5초 동안 복귀</td><td>모든 목록</td></tr>
-    <tr><td>동작 줄이기</td><td>prefers-reduced-motion이면 바로 전환</td><td>모든 전환</td></tr>
-    <tr><td>진동</td><td>길게 누를 때만</td><td>지도에서 위치 고르기, 순서 바꾸기</td></tr>
-    <tr><td>그림자</td><td>0 4px 16px rgba(0,0,0,.18)</td><td>지도 위 장소 카드</td></tr>
-    <tr><td>말풍선 그림자</td><td>drop-shadow(0 1px 6px rgba(0,0,0,.2))</td><td>가격 말풍선</td></tr>
-  </tbody></table></section>
-<section data-p="components"><h1>컴포넌트</h1><p class="ld">33개를 여섯 묶음으로 나눴다. 누르면 사양과 사용 기준, 쓰인 화면을 볼 수 있다.</p><div id="comps"></div></section>
-<section data-p="ids"><h1>화면 ID 체계</h1><p class="ld">디자인과 구현, 테스트 과정에서 같은 화면을 구분할 수 있도록 화면 ID 뒤에 상태 코드를 붙였다.</p>
+    <tr><td>진동</td><td>25ms, 길게 누를 때만</td><td>지도에서 위치 고르기, 순서 바꾸기</td></tr>
+    <tr><td>동작 줄이기</td><td>기기에서 켜면 움직이지 않고 바로 바뀐다</td><td>모든 전환</td></tr>
+  </tbody></table>
+</section>
+
+<section data-p="components"><h1>컴포넌트</h1><p class="ld">33개를 여섯 묶음으로 나눴다. 그림은 앱 1.1.5의 화면과 스타일을 그대로 썼고, 누르면 구조와 사양, 쓰인 화면을 볼 수 있다.</p><div id="comps"></div></section>
+
+<section data-p="ids">
+  <h1>화면 ID 체계</h1><p class="ld">디자인과 구현, 테스트 과정에서 같은 화면을 구분할 수 있도록 화면 ID 뒤에 상태 코드를 붙였다.</p>
   <p class="idx"><span>JR<small>주유경로</small></span><i>-</i><span>RT<small>영역</small></span><i>-</i><span>001<small>화면 번호</small></span><i>-</i><span>S20<small>상태</small></span></p>
   <p>JR-RT-001-S20은 ‘경로 결과 화면에서 주유소를 찾지 못한 상태’다.</p>
   <div class="two">
@@ -73,21 +112,31 @@
   </div>
   <ul><li>한 번 붙인 번호는 다시 쓰지 않는다. 화면이 없어지면 번호도 비워 둔다.</li><li>같은 화면에서 내용만 바뀌면 새 번호 대신 상태 코드를 붙인다.</li><li>테마 차이는 ID로 나누지 않는다.</li></ul>
 </section>
-<section data-p="ia" class="wd"><h1>정보 구조</h1><p class="ld">메인에서 바로 출발지와 도착지를 입력하고 경로를 검색할 수 있다. 어두운 칸이 핵심 흐름이다.</p><div class="scr" tabindex="0" role="region" aria-label="정보 구조 트리"><div class="ia" id="iat"></div></div><p class="note">주유소 상세는 경로 결과, 지도, 즐겨찾기, 알림이 함께 쓰는 화면이라 한 곳에만 번호를 붙였다.</p></section>
-<section data-p="screens" class="wd"><h1>화면 목록</h1><p class="ld">화면을 누르면 목적, 진입과 이동, 상태, 규칙, 이벤트를 볼 수 있다.</p><div class="filt"><label class="sr" for="q">화면 검색</label><input id="q" type="search" placeholder="화면 이름, ID, 컴포넌트 번호"><div class="sg" id="vw" role="group" aria-label="보기 방식"><button type="button" data-v="g" aria-pressed="true">화면</button><button type="button" data-v="t" aria-pressed="false">표</button></div></div><div class="tabs" id="af" role="group" aria-label="영역"></div><p id="cnt" aria-live="polite"></p><div id="rows"></div></section>
-<section data-p="flows" class="wd"><h1>유저 플로우</h1><p class="ld">사용자의 행동마다 화면, 시스템이 하는 일, 예외, 이벤트를 함께 적었다.</p><div class="tabs" id="ft" role="group" aria-label="흐름 고르기"></div><div id="fl"></div></section>
-<section data-p="events"><h1>이벤트 사전</h1><p class="ld">핵심 지표는 내비 전송 이벤트(navi_send)의 주간 발생 횟수다. 지도, 즐겨찾기, 알림에서 연 주유소를 보낸 횟수도 포함하며, 진입 경로는 source로 구분한다. 기록 시점은 내비 앱을 열기 직전이다.</p><ol class="fun" id="fun"></ol><div class="scr"><table class="evt"><thead><tr><th>이벤트</th><th>보내는 때</th><th>화면</th><th>파라미터</th></tr></thead><tbody id="ev"></tbody></table></div><p class="note">현재 위치, 주소, 검색어 원문, 목표 가격, 메모는 보내지 않는다. 검색은 글자 수(query_len)만 기록한다.</p></section>
+
+<section data-p="ia"><h1>정보 구조</h1><p class="ld">메인에서 바로 출발지와 도착지를 입력하고 경로를 검색할 수 있다. 어두운 칸이 핵심 흐름이다.</p><div class="scr" tabindex="0" role="region" aria-label="정보 구조 트리"><div class="ia" id="iat"></div></div><p class="note">주유소 상세는 경로 결과, 지도, 즐겨찾기, 알림이 함께 쓰는 화면이라 한 곳에만 번호를 붙였다.</p></section>
+
+<section data-p="screens"><h1>화면 목록</h1><p class="ld">화면을 누르면 목적, 진입과 이동, 상태, 규칙, 이벤트를 볼 수 있다.</p><div class="filt"><label class="sr" for="q">화면 검색</label><input id="q" type="search" placeholder="화면 이름, ID, 컴포넌트 번호"><div class="sg" id="vw" role="group" aria-label="보기 방식"><button type="button" data-v="g" aria-pressed="true">화면</button><button type="button" data-v="t" aria-pressed="false">표</button></div></div><div class="tabs" id="af" role="group" aria-label="영역"></div><p id="cnt" aria-live="polite"></p><div id="rows"></div></section>
+
+<section data-p="flows"><h1>유저 플로우</h1><p class="ld">사용자의 행동마다 화면, 시스템이 하는 일, 예외, 이벤트를 함께 적었다.</p><div class="tabs" id="ft" role="group" aria-label="흐름 고르기"></div><div id="fl"></div></section>
+
+<section data-p="events"><h1>이벤트 사전</h1><p class="ld">핵심 지표는 내비 전송 이벤트(navi_send)의 주간 발생 횟수다. 지도, 즐겨찾기, 알림에서 연 주유소를 보낸 횟수도 포함하며, 진입 경로는 source로 구분한다. 기록 시점은 내비 앱을 열기 직전이다.</p>
+  <ol class="fun" id="fun"></ol>
+  <h2>전체 이벤트</h2><div class="scr" tabindex="0" role="region" aria-label="전체 이벤트 표"><table class="evt"><thead><tr><th>이벤트</th><th>보내는 때</th><th>화면</th><th>파라미터</th></tr></thead><tbody id="ev"></tbody></table></div><p class="note">현재 위치, 주소, 검색어 원문, 목표 가격, 메모는 보내지 않는다. 검색은 글자 수(query_len)만 기록한다.</p></section>
+
 <section data-p="log"><h1>변경 이력</h1>
   <table class="stack"><thead><tr><th>버전</th><th>날짜</th><th>바뀐 내용</th></tr></thead><tbody>
+    <tr><td>v1.3</td><td>2026-12-24</td><td>컴포넌트 그림을 앱 1.1.5의 화면으로 바꾸고, 쓰인 자리를 화면마다 표시. 앱과 다르게 적혀 있던 시트 단계와 높이, 새로고침 모양, 경로 화살표의 투명도, 가격 글자 크기, 누르는 높이 수정. 끌어 볼 수 있는 시트 견본 추가</td></tr>
     <tr><td>v1.2</td><td>2026-12-24</td><td>화면 ID에 상태 코드와 등급 추가. 일시적인 오류 화면(JR-CM-005) 추가. 화면별 명세와 분기 추가. 가격 요약(C-21)과 이벤트 사전을 앱 1.1.5에 맞춰 수정. 최신 가격 재확인을 없애고 06시 가격으로 통일</td></tr>
     <tr><td>v1.1</td><td>2026-12-24</td><td>회색 팔레트를 쿨 그레이로 교체. 다크 카드 테두리 5%에서 2.5%로 변경</td></tr>
   </tbody></table>
-  <p class="note">앱 1.1.5, 기준 폭 360~560px. 화면 캡처는 2026년 12월 24일 앱에서 찍었다. 테스트 환경이라 지도 타일은 비어 있다. 가격 출처: 한국석유공사 오피넷</p>
+  <p class="note">앱 1.1.5, 기준 폭 360~560px. 화면은 2026년 12월 24일에 저장한 검색 기록으로 앱을 다시 띄워 찍었다. 지도 자리는 지도 타일 대신 기록에 있는 주유소 위치와 경로만 점과 선으로 표시했다. 가격 출처: 한국석유공사 오피넷</p>
 </section>
+
 <section data-p="detail" id="detail"></section>
 </main>
 <dialog id="sd" aria-label="문서 검색"><input id="sq" type="search" placeholder="컴포넌트, 화면, 흐름 이름이나 번호" aria-label="검색어"><ul id="sr"></ul></dialog>
 <script src="data.js"></script>
+<script src="figs.js"></script>
 <script src="ds.js"></script>
 </body>
 </html>
