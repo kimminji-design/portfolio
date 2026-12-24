@@ -37,8 +37,9 @@ function perLiter(s) {
 }
 for (const s of stations) {
   s.dot = document.createElement('i');
-  s.dot.style.cssText = `left:${s.x}%;top:${s.y}%`;
-  map.append(s.dot);
+  const ring = document.createElement('u');
+  ring.style.cssText = s.dot.style.cssText = `left:${s.x}%;top:${s.y}%`;
+  map.append(ring, s.dot);
   s.li = document.createElement('li');
   s.li.innerHTML = `<span>${s.name}<small>+${s.min}분, +${s.km.toFixed(1)}km</small></span><b><em></em><small>표시 가격 ${won(s.price)}</small></b>`;
 }
@@ -62,11 +63,14 @@ function draw() {
   }
   const best = list[0].s, count = list.filter(v => v.ok).length;
   label.textContent = best.name;
-  label.style.cssText = `left:${Math.max(best.x, 13)}%;top:${best.y}%`;
+  // 지도 밖으로 나가는 말풍선은 안쪽으로 밀고, 꼬리는 계속 주유소를 가리키게 한다
+  const half = label.offsetWidth / 2 + 8, at = best.x / 100 * map.clientWidth;
+  label.style.cssText = `left:${best.x}%;top:${best.y}%;--dx:${Math.max(0, half - at) - Math.max(0, at + half - map.clientWidth)}px`;
   lim.style.setProperty('--p', max / lim.max * 100 + '%');
   $('limv').textContent = max ? max + '분까지' : '돌아가지 않기';
   $('say').textContent = count > 1 ? `${count}곳 중 ${best.name}의 실질 가격이 가장 낮다` : `들를 수 있는 곳은 ${best.name} 한 곳이다`;
 }
 lim.addEventListener('input', draw);
 card.addEventListener('change', draw);
+addEventListener('resize', draw);
 draw();

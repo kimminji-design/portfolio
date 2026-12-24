@@ -25,9 +25,11 @@ figcaption,.cap{font-size:14px;line-height:1.7;margin-top:16px;color:var(--sub)}
 .mos{margin-top:clamp(96px,13vw,180px);display:grid;gap:36px}.mos>div{display:grid;gap:36px var(--gap)}.mos .c3{grid-template-columns:repeat(3,1fr)}.mos .c2{grid-template-columns:1fr 1fr}.mos h3{font-size:15px;line-height:1.6;font-weight:600;grid-column:1/-1;margin-bottom:-18px}.mos div+div h3{margin-top:20px}
 .c3 .tile{aspect-ratio:379/400}.c2 .tile{aspect-ratio:584/520}.c3 .up{width:100%}.mos figcaption{color:#000;font-size:15px;margin-top:12px}
 
-.road ol{position:relative;height:196px}.road ol:before{content:"";position:absolute;left:12px;right:12px;top:92px;height:12px;background:url(images/road-x.svg) repeat-x}
+.road ol{position:relative;height:196px;container-type:inline-size}.road ol:before{content:"";position:absolute;left:12px;right:12px;top:92px;height:12px;background:#2669f1;box-shadow:inset 0 2px #1747b8,inset 0 -2px #1747b8}
 .road li{position:absolute;left:calc(var(--d)/32*100%);width:136px;top:122px;font-size:14px;line-height:1.55;color:var(--sub)}.road li:nth-child(even){top:auto;bottom:120px}
 .road li:before{content:"";position:absolute;left:0;top:-38px;width:20px;height:20px;border-radius:50%;background:#1b1f29;border:4px solid #fff}.road li:nth-child(even):before{top:auto;bottom:-36px}
+/* 화살표는 점과 점 사이에만 고르게 놓는다 */
+.road li:after{content:"";position:absolute;left:28px;top:-30px;width:calc(var(--n)/32*100cqw - 28px);height:12px;background:url(images/road-x.svg) 0 0/44px 12px round no-repeat}.road li:nth-child(even):after{top:auto;bottom:-28px}.road li:nth-last-child(2):after{width:calc(var(--n)/32*100cqw - 56px)}.road li:last-child:after{content:none}
 .road b{display:block;font-size:15px;color:#000;font-variant-numeric:tabular-nums}.road li:last-child{left:auto;right:0;text-align:right}.road li:last-child:before{left:auto;right:0}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);background:var(--tile)}.steps li{position:relative}.steps img{width:100%}.steps span{position:absolute;left:28px;bottom:22px;font-size:15px;font-weight:500}
@@ -38,8 +40,9 @@ figcaption,.cap{font-size:14px;line-height:1.7;margin-top:16px;color:var(--sub)}
 
 .try{margin-top:clamp(96px,13vw,180px);display:grid;grid-template-columns:minmax(0,760fr) minmax(0,392fr);gap:0 48px}
 .map{background:var(--tile);padding:28px 0 0;display:flex;flex-direction:column}.map>div:first-child{position:relative}.map img{width:100%}
-.map i{position:absolute;width:15px;height:15px;margin:-7.5px;border-radius:50%;background:#1b1f29;border:2.5px solid var(--tile);transition:background .2s}.map i.out{background:#b3b8c4}.map i.best{background:#2669f1;z-index:2}
-.map em{position:absolute;transform:translate(-50%,calc(-100% - 15px));background:#2669f1;color:#fff;font:700 15px/20px var(--ff);padding:6px 13px;border-radius:99px;white-space:nowrap;z-index:3;transition:left .32s cubic-bezier(0,0,.15,1),top .32s cubic-bezier(0,0,.15,1)}.map em:after{content:"";position:absolute;left:50%;top:calc(100% - .5px);margin-left:-6px;border:6px solid transparent;border-top:7px solid #2669f1;border-bottom:0}
+/* 테두리(u)를 모두 점(i) 아래에 깔아, 가까이 붙은 점이 서로를 파먹지 않게 한다 */
+.map u,.map i{position:absolute;border-radius:50%}.map u{width:15px;height:15px;margin:-7.5px;background:var(--tile);z-index:1}.map i{width:10px;height:10px;margin:-5px;background:#1b1f29;z-index:3;transition:background .2s}.map i.out{background:#b3b8c4;z-index:2}.map i.best{background:#2669f1;box-shadow:0 0 0 2.5px var(--tile);z-index:4}
+.map em{position:absolute;transform:translate(calc(-50% + var(--dx,0px)),calc(-100% - 15px));background:#2669f1;color:#fff;font:700 15px/20px var(--ff);padding:6px 13px;border-radius:99px;white-space:nowrap;z-index:5;transition:.32s cubic-bezier(0,0,.15,1);transition-property:left,top,transform}.map em:after{content:"";position:absolute;left:50%;top:calc(100% - .5px);margin-left:calc(-6px - var(--dx,0px));transition:margin-left .32s cubic-bezier(0,0,.15,1);border:6px solid transparent;border-top:7px solid #2669f1;border-bottom:0}
 .ctl{padding:20px 40px 32px;margin-top:auto}
 .ctl label{display:flex;justify-content:space-between;align-items:baseline;font-weight:500}.ctl output{font-size:22px}
 .ctl input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
@@ -65,8 +68,8 @@ figcaption,.cap{font-size:14px;line-height:1.7;margin-top:16px;color:var(--sub)}
   .t{margin-top:36px}.t.first>div{order:-1}.pair,.mos .c2,.mos .c3{grid-template-columns:minmax(0,1fr)}.pair .tile{margin-inline:calc(var(--g)*-1);aspect-ratio:1}.pair.low .tile{aspect-ratio:390/300}.pair.sq .tile{aspect-ratio:390/330}
   .c3 .tile{aspect-ratio:390/320}.c2 .tile{aspect-ratio:390/380}
   .steps{grid-template-columns:1fr 1fr}.steps li:last-child{grid-column:1/-1}.steps span{left:20px;bottom:14px;font-size:14px}.caps{grid-template-columns:1fr;gap:0}.caps .tile{aspect-ratio:390/360}
-  .road ol{height:auto;display:grid;gap:22px}.road ol:before{left:8px;right:auto;top:12px;bottom:36px;width:12px;height:auto;background:url(images/road-y.svg) repeat-y}.road li,.road li:nth-child(even),.road li:last-child{position:relative;inset:auto;width:auto;padding-left:40px;text-align:left}.road li:before,.road li:nth-child(even):before,.road li:last-child:before{left:0;right:auto;top:0;bottom:auto}
-  .ctl{padding:16px 20px 24px}.map i{width:11px;height:11px;margin:-5.5px;border-width:2px}.map em{font-size:13px;padding:4px 10px}
+  .road ol{height:auto;display:grid;gap:22px}.road ol:before{left:8px;right:auto;top:12px;bottom:36px;width:12px;height:auto;box-shadow:inset 2px 0 #1747b8,inset -2px 0 #1747b8}.road br{display:none}.road li:after,.road li:nth-child(even):after,.road li:nth-last-child(2):after{left:8px;top:28px;bottom:-22px;width:12px;height:auto;background:url(images/road-y.svg) 0 0/12px 44px no-repeat round}.road li,.road li:nth-child(even),.road li:last-child{position:relative;inset:auto;width:auto;padding-left:40px;text-align:left}.road li:before,.road li:nth-child(even):before,.road li:last-child:before{left:0;right:auto;top:0;bottom:auto}
+  .ctl{padding:16px 20px 24px}.map u{width:11px;height:11px;margin:-5.5px}.map i{width:7px;height:7px;margin:-3.5px}.map i.best{box-shadow:0 0 0 2px var(--tile)}.map em{font-size:13px;padding:4px 10px}
   .halves>div{grid-template-columns:1fr}.halves img{aspect-ratio:390/330;object-fit:cover;object-position:top}
   .ev li{gap:12px;min-height:0;padding:20px 0 24px}.lab{left:20px;top:16px}.icon>div{aspect-ratio:390/260}.plus img{height:190px;object-fit:cover;object-position:8% 50%}
 }

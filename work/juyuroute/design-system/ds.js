@@ -36,7 +36,7 @@ function fig(no, parts, spots) {
   if (no === 'C-14') return `<figure class="fig"><div class="trio">${[['min', '96px만 남긴다', 748], ['peek', '화면 높이의 48%', 438.9], ['full', '화면 위에서 8px 아래까지', 8]].map(([k, t, y]) => `<div><span class="mini"><img src="cmp/C-14-${k}.webp" width="440" height="952" alt=""><svg viewBox="0 0 390 844" aria-hidden="true">${veil([[0, y, 390, 844 - y, -28]], 844)}<path class="ms" d="M-34 ${y}h16M-26 ${y}V844M-34 844h16"/></svg></span><b>${k}</b>${t}</div>`).join('')}</div></figure>`;
   const f = FIGS[no], ls = leads((parts || f.p).map(([x, y, t, d, b]) => b ? [x, y + Math.sign(b) * 4, t, d, b] : [x + (d === 'l' ? -6 : 6), y, t, d]), parts ? 29 : 34, 38).sort((p, q) => p.o - q.o), sp = spots || f.s;
   ls.forEach((p, i) => { p.i = i; });
-  return `<figure class="fig"><div class="pn"><div class="stage"><img src="cmp/${no}.webp" width="780" height="${Math.round(f.h * 2)}" style="top:${f.a / 4.4}%" alt="">
+  return `<figure class="fig${f.w ? ' mp' : ''}"><div class="pn"><div class="stage"><img src="cmp/${no}.webp" width="${f.w ? 1880 : 780}" height="${Math.round(f.h * 2)}" style="top:${f.a / 4.4}%" alt="">
   <svg viewBox="-60 0 510 440" aria-hidden="true">${veil(sp, 440)}${marks(ls, 11)}</svg></div><ol class="lg">${ls.map(p => `<li class="${p.s}" style="--y:${(p.o / 4.4).toFixed(2)}%">${p.t}</li>`).join('')}</ol></div></figure>`;
 }
 // 그림마다 라이트와 다크를 바꿔 본다
@@ -178,7 +178,7 @@ function comp(no) {
   const c = byNo[no], used = SCREENS.filter(s => s.c.split(' ').includes(no));
   $('detail').className = '';
   $('detail').innerHTML = `<p class="bc"><a href="#components">컴포넌트</a> / ${c.group}</p><h1>${c.name}</h1><p class="ld">${c.use}</p>
-  <div class="fh"><h2>구조</h2><div class="tb" role="group" aria-label="그림 테마">${THEME}</div></div>${fig(no)}${no === 'C-14' ? '<p class="note"><a class="id" href="#motion">모션 문서에서 시트를 직접 끌어 볼 수 있다</a></p>' : ''}
+  <div class="fh"><h2>구조</h2>${no === 'C-25' ? '' : `<div class="tb" role="group" aria-label="그림 테마">${THEME}</div>`}</div>${fig(no)}${no === 'C-14' ? '<p class="note"><a class="id" href="#motion">모션 문서에서 시트를 직접 끌어 볼 수 있다</a></p>' : ''}
   ${no === 'C-06' ? '<div class="tryp"><button type="button">눌러 보기</button></div>' : ''}
   <h2>사양</h2><dl class="spec">${c.spec.map(([k, v]) => row(k, tok(v))).join('')}${row('클래스', c.cls && c.cls.split(' ').map(x => `<code>${x}</code>`).join(' '))}${row('번호', `<code>${no}</code>`)}</dl>
   <h2>사용 기준</h2><p class="rl0">${c.rule}</p>
