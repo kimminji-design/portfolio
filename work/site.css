@@ -1,5 +1,5 @@
 /* work/ 아래 모든 페이지가 함께 쓰는 스타일. 내용 폭은 1200, 글은 왼쪽 반에 제목, 오른쪽 반에 본문 */
-:root{--ff:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--k:#000;--tx:#000;--sub:#666;--ln:#e2e2e2;--tile:#f7f7f7;--g:max(24px,calc(50vw - 600px));--gap:32px}
+:root{--ff:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--k:#000;--tx:#000;--sub:#666;--ln:#e2e2e2;--tile:#ecedf0;--g:max(24px,calc(50vw - 600px));--gap:32px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--tx);font:400 16px/1.8 var(--ff);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
@@ -15,7 +15,7 @@ ol,ul{padding:0;list-style:none}img{display:block;max-width:100%;height:auto}but
 .ft{padding:160px var(--g) 64px;font-size:14px;color:var(--sub)}
 .ph{display:block}.ph img{width:100%}
 .works{display:grid;grid-template-columns:1fr 1fr;gap:56px var(--gap)}
-.th{background:#ebebeb;aspect-ratio:405/261;overflow:hidden;display:flex;justify-content:center;align-items:center;gap:5%}.th .ph{width:21%;flex:none}.th>img{width:100%;height:100%;object-fit:cover}
+.th{background:var(--tile);aspect-ratio:405/261;overflow:hidden;display:flex;justify-content:center;align-items:center;gap:5%}.th .ph{width:21%;flex:none}.th>img{width:100%;height:100%;object-fit:cover}
 .works h3{font-size:17px;line-height:1.5;margin-top:14px}.works p{font-size:14px;color:var(--sub);line-height:1.6}.works a:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .r{display:grid;grid-template-columns:1fr 1fr;gap:16px var(--gap)}
 @media(max-width:700px){:root{--g:20px}.r{grid-template-columns:minmax(0,1fr)}.gnb{height:60px;gap:26px;font-size:15px}.works{grid-template-columns:1fr;gap:44px}.ft{padding-top:104px}}
