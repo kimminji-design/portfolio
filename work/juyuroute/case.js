@@ -14,7 +14,7 @@ const stations = [
 const lim = document.getElementById('lim'), card = document.getElementById('card');
 const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
 
-// 실질 단가 = (주유 금액 + 우회 연료비 − 카드 할인) ÷ 주유량
+// 실질 가격(원/L) = (주유 금액 + 우회 연료비 − 카드 할인) ÷ 주유량
 function perLiter(s) {
   const liters = AMOUNT / s.price;
   const detour = s.km / KM_PER_L * s.price;
@@ -44,7 +44,7 @@ function draw() {
   });
   lim.style.setProperty('--p', max / lim.max * 100 + '%');
   document.getElementById('limv').textContent = max ? max + '분까지' : '돌아가지 않기';
-  document.getElementById('say').textContent = `가장 적게 내는 곳은 ${list[0].s.name}`;
+  document.getElementById('say').textContent = `예시 9곳 중 실질 가격이 가장 낮은 곳은 ${list[0].s.name}다`;
 }
 lim.addEventListener('input', draw);
 card.addEventListener('change', draw);

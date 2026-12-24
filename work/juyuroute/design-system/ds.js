@@ -12,7 +12,7 @@ const press = (box, b) => [...box.children].forEach(x => x.setAttribute('aria-pr
 
 $('cards').innerHTML = [
   ['color', '파운데이션', '컬러, 타이포그래피, 간격, 모션', 'foundation'],
-  ['components', '컴포넌트', `${COMPS.length}개의 스펙과 쓰는 규칙`, 'components'],
+  ['components', '컴포넌트', `${COMPS.length}개의 사양과 사용 기준`, 'components'],
   ['screens', '화면', `${SCREENS.length}개 화면의 명세와 상태`, 'screens'],
   ['flows', '유저 플로우', `핵심 흐름 ${FLOWS.length}개와 예외`, 'flows'],
 ].map(([h, t, d, v]) => `<a href="#${h}"><img src="art/${v}.svg" width="640" height="340" alt=""><h2>${t}</h2><p>${d}</p></a>`).join('');
@@ -58,7 +58,7 @@ $('af').innerHTML = `<button type="button" data-a="" aria-pressed="true">전체<
 function rows() {
   const q = $('q').value.trim().toLowerCase();
   const l = SCREENS.filter(s => (!area || s.id.includes(`-${area}-`)) && (!q || [s.id, s.name, s.c, s.ev, s.type, s.el].join(' ').toLowerCase().includes(q)));
-  $('cnt').textContent = l.length ? `${l.length}개 화면` : '맞는 화면이 없다. 검색어를 지우거나 영역을 전체로 바꾸면 된다.';
+  $('cnt').textContent = l.length ? `${l.length}개 화면` : '검색 조건에 맞는 화면이 없다. 검색어를 지우거나 영역을 ‘전체’로 바꾸면 다시 볼 수 있다.';
   $('rows').innerHTML = view === 'g'
     ? `<div class="sgd">${l.map(s => `<a href="#${s.id}">${shot(s.id)}<b>${s.name}</b><small>${s.id}</small></a>`).join('')}</div>`
     : `<div class="scr" tabindex="0" role="region" aria-label="화면 목록 표"><table class="lst"><thead><tr><th>화면 ID</th><th>화면명</th><th>IA</th><th>유형</th><th>등급</th><th>상태</th><th>이벤트</th></tr></thead><tbody>${l.map(s => `<tr><td>${link(s.id)}</td><td><b>${s.name}</b></td><td>${s.no}</td><td>${s.type}</td><td>${s.grade}</td><td>${s.st.map(x => x[0]).join(' ')}</td><td>${tags(s.ev)}</td></tr>`).join('')}</tbody></table></div>`;
@@ -95,8 +95,8 @@ function comp(no) {
   <div class="tb" role="group" aria-label="견본 테마"><button type="button" aria-pressed="true">라이트</button><button type="button" aria-pressed="false">다크</button></div>
   <h2>구조</h2><div class="pv ui" id="pv"><div class="dm">${c.demo}</div><svg aria-hidden="true"></svg></div>
   <ol class="lg">${ANATOMY[no].map(a => `<li>${a[1]}</li>`).join('')}</ol>
-  <h2>스펙</h2><ul class="sp">${c.spec.map(x => `<li>${x}</li>`).join('')}${c.cls ? `<li>클래스 이름 <code>${c.cls}</code></li>` : ''}<li>컴포넌트 번호 <code>${no}</code></li></ul>
-  <h2>사용 규칙</h2><p class="rl0">${c.rule}</p>
+  <h2>사양</h2><ul class="sp">${c.spec.map(x => `<li>${x}</li>`).join('')}${c.cls ? `<li>클래스 이름 <code>${c.cls}</code></li>` : ''}<li>컴포넌트 번호 <code>${no}</code></li></ul>
+  <h2>사용 기준</h2><p class="rl0">${c.rule}</p>
   ${used.length ? `<h2>쓰인 화면</h2><div class="sgd">${used.map(card).join('')}</div>` : ''}${pager(COMPS, COMPS.indexOf(c), 'no', 'name')}`;
   const g = $('detail').querySelector('.tb');
   g.onclick = e => { const b = e.target.closest('button'); if (b) { press(g, b); $('pv').dataset.ui = b === g.lastElementChild ? 'dark' : ''; } };
@@ -178,7 +178,7 @@ const INDEX = [...NAV.flatMap(([t, l]) => l.filter(x => x[0]).map(x => [x[0], x[
 function find() {
   const q = $('sq').value.trim().toLowerCase();
   const l = q ? INDEX.filter(x => x.join(' ').toLowerCase().includes(q)).slice(0, 12) : [];
-  $('sr').innerHTML = l.map(([h, n, t]) => `<li><a href="#${h}">${n}<small>${t}</small></a></li>`).join('') || (q ? '<li class="no0">맞는 항목이 없다. 다른 이름이나 번호로 찾을 수 있다.</li>' : '');
+  $('sr').innerHTML = l.map(([h, n, t]) => `<li><a href="#${h}">${n}<small>${t}</small></a></li>`).join('') || (q ? '<li class="no0">검색 결과가 없다. 다른 이름이나 번호로 검색할 수 있다.</li>' : '');
 }
 $('sb').onclick = () => { $('sq').value = ''; find(); $('sd').showModal(); };
 $('sq').oninput = find;

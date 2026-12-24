@@ -22,7 +22,7 @@
 <main id="main" tabindex="-1">
 <section data-p="home">
   <h1>주유경로 디자인 시스템</h1>
-  <p class="ld">실제로 내는 돈이 가장 적은 주유소를 찾는 앱의 UI 기준.</p>
+  <p class="ld">경로 검색부터 주유소 비교, 내비게이션 전송까지 주유경로의 화면 구성과 동작을 정리했다.</p>
   <img class="banner" src="art/cover.svg" width="1200" height="600" alt="">
   <div class="cards" id="cards"></div>
 </section>
@@ -30,8 +30,8 @@
   <h1>원칙과 표기</h1>
   <ul class="prin">
     <li><img src="art/p1.svg" width="400" height="280" alt=""><h2>고를 때 필요한 숫자만</h2><p>계산은 뒤에서 하고, 화면에는 결정에 필요한 값만 보여준다.</p></li>
-    <li><img src="art/p2.svg" width="400" height="280" alt=""><h2>블루는 아껴서</h2><p>선택값, 카드 할인가, 주요 버튼처럼 시선이 가야 하는 곳에만 쓴다.</p></li>
-    <li><img src="art/p3.svg" width="400" height="280" alt=""><h2>손을 따라오는 화면</h2><p>시트는 손가락을 1:1로 따라오고, 놓으면 스프링으로 제자리를 찾는다.</p></li>
+    <li><img src="art/p2.svg" width="400" height="280" alt=""><h2>강조색 사용 기준</h2><p>선택값, 카드 할인가, 주요 버튼처럼 시선이 가야 하는 곳에만 쓴다.</p></li>
+    <li><img src="art/p3.svg" width="400" height="280" alt=""><h2>시트의 드래그 동작</h2><p>시트는 손가락을 1:1로 따라오고, 놓으면 스프링으로 제자리를 찾는다.</p></li>
   </ul>
   <h2>표기 규칙</h2>
 <table class="stack"><thead><tr><th>표기</th><th>이렇게 쓴다</th><th>이유</th></tr></thead><tbody>
@@ -62,8 +62,8 @@
     <tr><td>그림자</td><td>0 4px 16px rgba(0,0,0,.18)</td><td>지도 위 장소 카드</td></tr>
     <tr><td>말풍선 그림자</td><td>drop-shadow(0 1px 6px rgba(0,0,0,.2))</td><td>가격 말풍선</td></tr>
   </tbody></table></section>
-<section data-p="components"><h1>컴포넌트</h1><p class="ld">33개를 여섯 묶음으로 나눴다. 누르면 스펙과 쓰는 규칙, 쓰인 화면을 볼 수 있다.</p><div id="comps"></div></section>
-<section data-p="ids"><h1>화면 ID 체계</h1><p class="ld">디자인, 개발, 테스트가 같은 이름으로 이야기할 수 있게 상태까지 번호를 붙인다.</p>
+<section data-p="components"><h1>컴포넌트</h1><p class="ld">33개를 여섯 묶음으로 나눴다. 누르면 사양과 사용 기준, 쓰인 화면을 볼 수 있다.</p><div id="comps"></div></section>
+<section data-p="ids"><h1>화면 ID 체계</h1><p class="ld">디자인과 구현, 테스트 과정에서 같은 화면을 구분할 수 있도록 화면 ID 뒤에 상태 코드를 붙였다.</p>
   <p class="idx"><span>JR<small>주유경로</small></span><i>-</i><span>RT<small>영역</small></span><i>-</i><span>001<small>화면 번호</small></span><i>-</i><span>S20<small>상태</small></span></p>
   <p>JR-RT-001-S20은 ‘경로 결과 화면에서 주유소를 찾지 못한 상태’다.</p>
   <div class="two">
@@ -73,10 +73,10 @@
   </div>
   <ul><li>한 번 붙인 번호는 다시 쓰지 않는다. 화면이 없어지면 번호도 비워 둔다.</li><li>같은 화면에서 내용만 바뀌면 새 번호 대신 상태 코드를 붙인다.</li><li>테마 차이는 ID로 나누지 않는다.</li></ul>
 </section>
-<section data-p="ia" class="wd"><h1>정보 구조</h1><p class="ld">메인에서 두 단계 안에 결과가 나오도록 경로 찾기를 맨 앞에 뒀다. 어두운 칸이 핵심 흐름이다.</p><div class="scr" tabindex="0" role="region" aria-label="정보 구조 트리"><div class="ia" id="iat"></div></div><p class="note">주유소 상세는 경로 결과, 지도, 즐겨찾기, 알림이 함께 쓰는 화면이라 한 곳에만 번호를 붙였다.</p></section>
+<section data-p="ia" class="wd"><h1>정보 구조</h1><p class="ld">메인에서 바로 출발지와 도착지를 입력하고 경로를 검색할 수 있다. 어두운 칸이 핵심 흐름이다.</p><div class="scr" tabindex="0" role="region" aria-label="정보 구조 트리"><div class="ia" id="iat"></div></div><p class="note">주유소 상세는 경로 결과, 지도, 즐겨찾기, 알림이 함께 쓰는 화면이라 한 곳에만 번호를 붙였다.</p></section>
 <section data-p="screens" class="wd"><h1>화면 목록</h1><p class="ld">화면을 누르면 목적, 진입과 이동, 상태, 규칙, 이벤트를 볼 수 있다.</p><div class="filt"><label class="sr" for="q">화면 검색</label><input id="q" type="search" placeholder="화면 이름, ID, 컴포넌트 번호"><div class="sg" id="vw" role="group" aria-label="보기 방식"><button type="button" data-v="g" aria-pressed="true">화면</button><button type="button" data-v="t" aria-pressed="false">표</button></div></div><div class="tabs" id="af" role="group" aria-label="영역"></div><p id="cnt" aria-live="polite"></p><div id="rows"></div></section>
 <section data-p="flows" class="wd"><h1>유저 플로우</h1><p class="ld">사용자의 행동마다 화면, 시스템이 하는 일, 예외, 이벤트를 함께 적었다.</p><div class="tabs" id="ft" role="group" aria-label="흐름 고르기"></div><div id="fl"></div></section>
-<section data-p="events"><h1>이벤트 사전</h1><p class="ld">북극성 지표는 주간 navi_send 횟수다. 앞의 네 이벤트가 퍼널이고, 나머지는 막히는 이유를 찾는 데 쓴다.</p><ol class="fun" id="fun"></ol><div class="scr"><table class="evt"><thead><tr><th>이벤트</th><th>보내는 때</th><th>화면</th><th>파라미터</th></tr></thead><tbody id="ev"></tbody></table></div><p class="note">현재 위치, 주소, 검색어 원문, 목표 가격, 메모는 보내지 않는다. 검색은 글자 수(query_len)만 기록한다.</p></section>
+<section data-p="events"><h1>이벤트 사전</h1><p class="ld">핵심 지표는 내비 전송 이벤트(navi_send)의 주간 발생 횟수다. 지도, 즐겨찾기, 알림에서 연 주유소를 보낸 횟수도 포함하며, 진입 경로는 source로 구분한다. 기록 시점은 내비 앱을 열기 직전이다.</p><ol class="fun" id="fun"></ol><div class="scr"><table class="evt"><thead><tr><th>이벤트</th><th>보내는 때</th><th>화면</th><th>파라미터</th></tr></thead><tbody id="ev"></tbody></table></div><p class="note">현재 위치, 주소, 검색어 원문, 목표 가격, 메모는 보내지 않는다. 검색은 글자 수(query_len)만 기록한다.</p></section>
 <section data-p="log"><h1>변경 이력</h1>
   <table class="stack"><thead><tr><th>버전</th><th>날짜</th><th>바뀐 내용</th></tr></thead><tbody>
     <tr><td>v1.2</td><td>2026-12-24</td><td>화면 ID에 상태 코드와 등급 추가. 일시적인 오류 화면(JR-CM-005) 추가. 화면별 명세와 분기 추가. 가격 요약(C-21)과 이벤트 사전을 앱 1.1.5에 맞춰 수정. 최신 가격 재확인을 없애고 06시 가격으로 통일</td></tr>

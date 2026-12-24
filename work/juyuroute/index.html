@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주유경로 회고 | 김민지</title>
-<meta name="description" content="가는 길에 실제로 내는 돈이 가장 적은 주유소를 찾는 앱, 주유경로를 만들며 내린 결정">
-<meta property="og:title" content="가는 길에 실제로 덜 내는 주유소를 찾고 싶어서">
-<meta property="og:description" content="기획부터 Google Play 출시까지 4주, 주유경로를 만들며 내린 결정들">
+<meta name="description" content="돌아가는 비용까지 따져 가는 길의 주유소를 비교하는 앱, 주유경로를 만들며 내린 결정">
+<meta property="og:title" content="주유경로, 돌아가는 비용까지 따져 주유소 고르기">
+<meta property="og:description" content="하루 저녁에 만든 기능을 Google Play에 출시하기까지 내린 결정들">
 <link rel="icon" type="image/png" href="../endand.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../site.css">
@@ -16,23 +16,23 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <nav class="gnb" aria-label="사이트"><a class="me" href="../"><img src="../endand.png" width="44" height="44" alt="EndAnd, 첫 페이지로"></a><a href="./" aria-current="page">회고</a><a href="design-system/">디자인 시스템</a></nav>
 <main id="main">
-<h1>가는 길에 실제로 덜 내는<br>주유소를 찾고 싶어서</h1>
+<h1>주유경로<br>돌아가는 비용까지 따져 주유소 고르기</h1>
 <div class="cover"><span class="ph"><img src="images/JR-HM-001.webp" width="780" height="1688" alt="주유경로 메인. 출발지와 도착지, 주유 조건을 정한다."></span><span class="ph"><img src="images/JR-RT-001.webp" width="780" height="1688" alt="검색 결과. 주유소마다 추가 시간, 리터당 가격, 카드 할인을 넣은 실질 가격이 함께 보인다."></span><span class="ph"><img src="images/JR-ST-001.webp" width="780" height="1688" alt="주유소 상세. 들렀다 가면 더 걸리는 시간과 아끼는 금액이 보인다."></span></div>
 <article>
   <section class="t r first">
-    <dl><div><dt>기간</dt><dd>핵심 기능은 하루 저녁<br>2026.11.22 첫 배포, 12.17 Google Play 출시</dd></div><div><dt>역할</dt><dd>기획, UX, UI, 데이터 설계<br>구현은 AI와 함께</dd></div><div><dt>형태</dt><dd>모바일 웹, Android 앱</dd></div></dl>
+    <dl><div><dt>기간</dt><dd>2026.11.22 첫 배포<br>2026.12.17 Google Play 출시</dd></div><div><dt>역할</dt><dd>기획, UX, UI, 데이터 설계<br>구현은 AI와 함께</dd></div><div><dt>형태</dt><dd>모바일 웹, Android 앱</dd></div></dl>
     <div>
-      <p>저녁에 집으로 돌아오는 길, 주유소를 찾다가 이 앱의 필요성을 느꼈다. 지도 앱은 ‘내 주변 최저가’를 알려주지만, 그곳까지 돌아가는 기름값과 통행료를 더하면 정말 저렴한지는 알 수 없었다. 가격표만 보고 찾아갔다가 오히려 손해를 본 적도 있었다.</p>
-      <p>그날 저녁 바로 출발지와 도착지 사이의 주유소를 실제로 내는 돈으로 비교하는 기능을 만들기 시작했고, 자기 전에 오피넷의 실제 가격 데이터를 연결하는 것까지 마쳤다. 이후에는 직접 사용하며 불편한 점을 고치고, 다른 앱의 사용자 의견을 참고해 기능을 넓혔다.</p>
+      <p>집에 돌아가는 길에 주유소를 찾다가, 더 싼 곳까지 돌아가면 얼마나 아낄 수 있을지 궁금했다. 가격표만 보고 찾아갔다가 오히려 돈을 더 쓴 적도 있었다. 지도에서 주변 최저가는 알 수 있었지만 우회하는 데 드는 기름값과 통행료는 따로 계산해야 했다.</p>
+      <p>그날 저녁 경로에 있는 주유소를 비교하는 기능을 만들었다. 잠들기 전에는 한국석유공사 오피넷에서 가져온 가격으로 주유소를 비교할 수 있었다.</p>
       <p class="go"><a class="u" href="https://app.juyuroute.workers.dev">웹에서 써 보기</a><a class="u" href="https://play.google.com/store/apps/details?id=kr.juyuroute.app">Google Play에서 보기</a></p>
     </div>
   </section>
-  <figure class="pan "><div class="bill"><div><h4>우경주유소</h4><p class="tagp">1,749<small>원/L</small></p><dl><div><dt>주유 금액</dt><dd>50,000원</dd></div><div><dt>우회 연료비, 1.1km</dt><dd>+160원</dd></div><div><dt>통행료</dt><dd>0원</dd></div><div><dt>카드 할인</dt><dd>없음</dd></div><div class="sum"><dt>실제로 내는 돈</dt><dd>50,160원</dd></div></dl><p class="real">실질 가격<b>1,755원</b></p></div>
-    <div class="win"><h4>김해공항주유소</h4><p class="tagp">1,769<small>원/L</small></p><dl><div><dt>주유 금액</dt><dd>50,000원</dd></div><div><dt>우회 연료비, 0.8km</dt><dd>+118원</dd></div><div><dt>통행료</dt><dd>0원</dd></div><div><dt>카드 할인, 10%</dt><dd>−5,000원</dd></div><div class="sum"><dt>실제로 내는 돈</dt><dd>45,118원</dd></div></dl><p class="real">실질 가격<b>1,596원</b></p></div></div><figcaption>광안리에서 김해공항까지, 휘발유 5만원을 넣는 경우다. 김해공항주유소는 리터당 20원 비싸지만, 실제로 내는 돈은 더 적다.</figcaption></figure>
+  <figure class="pan "><div class="bill"><div><h4>우경주유소</h4><p class="tagp">1,749<small>원/L</small></p><dl><div><dt>주유 금액</dt><dd>50,000원</dd></div><div><dt>우회 연료비, 1.1km</dt><dd>+160원</dd></div><div><dt>통행료</dt><dd>0원</dd></div><div><dt>카드 할인</dt><dd>없음</dd></div><div class="sum"><dt>예상 총비용</dt><dd>50,160원</dd></div></dl><p class="real">실질 가격<b>1,755원/L</b></p></div>
+    <div class="win"><h4>김해공항주유소</h4><p class="tagp">1,769<small>원/L</small></p><dl><div><dt>주유 금액</dt><dd>50,000원</dd></div><div><dt>우회 연료비, 0.8km</dt><dd>+118원</dd></div><div><dt>통행료</dt><dd>0원</dd></div><div><dt>카드 할인, 10%</dt><dd>−5,000원</dd></div><div class="sum"><dt>예상 총비용</dt><dd>45,118원</dd></div></dl><p class="real">실질 가격<b>1,596원/L</b></p></div></div><figcaption>광안리에서 김해공항으로 가는 길에 휘발유 5만원어치를 넣는 경우다. 김해공항주유소의 표시 가격이 리터당 20원 높아도, 카드 할인을 적용하면 우회 비용까지 포함한 실질 가격은 더 낮아진다. 할인은 신한카드 Deep Oil의 전월 실적을 채운 기준이다. 가격 출처: 한국석유공사 오피넷</figcaption></figure>
   <section class="t r">
-    <h2>가격표 대신 실제로 내는 돈</h2>
+    <h2>우회 비용까지 더한 실질 가격</h2>
     <div>
-      <p>리터당 가격에 우회 연료비와 통행료를 더하고 카드 할인을 뺀 뒤, 주유량으로 나눈 값을 실질 가격으로 정했다. 경로를 따라 후보를 모으고, 상위 후보만 실제 도로를 기준으로 우회 경로를 다시 계산한다.</p>
+      <p>주유 금액에 우회하면서 드는 연료비와 통행료를 더하고 예상 카드 할인액을 뺐다. 이 예상 총비용을 주유량으로 나눈 값이 앱에서 보여주는 리터당 ‘실질 가격’이다.</p>
       <p>계산 과정을 화면에 모두 보여주지는 않았다. ‘+3분’, ‘평균보다 n원 아껴요’처럼 주유소를 고르는 데 필요한 숫자만 남겼다.</p>
     </div>
   </section>
@@ -41,10 +41,9 @@
     <tr><th scope="row">직접 쓰면서 느낀 필요</th><td>지도에서 최저가 찾기, 일주일 가격 그래프, 즐겨찾는 주유소 메모</td></tr>
     <tr><th scope="row">다른 앱의 사용자 의견</th><td>부가정보와 운영기관 필터, 주유 카드 할인 계산</td></tr></tbody></table></figure>
   <section class="t r">
-    <h2>하루 저녁의 기능에서 시작한 확장</h2>
+    <h2>기능을 추가한 계기</h2>
     <div>
-      <p>첫날 만든 것은 경로 위의 주유소를 비교하는 기능 하나였다. 이후 목적지 없이도 주유소를 자유롭게 확인하고 싶어 지도에서 최저가를 찾는 기능을 더했고, 일주일 가격 그래프와 즐겨찾는 주유소의 메모도 직접 필요를 느껴 넣었다.</p>
-      <p>혼자 쓰는 것만으로는 알기 어려운 부분은 토스 미니앱과 오피넷 등 다른 앱에 남겨진 의견을 모아 참고했다. 부가정보와 운영기관 필터, 카드 할인까지 반영하는 계산이 여기서 나왔다. 39종으로 시작한 할인카드는 현재 225장까지 늘었다.</p>
+      <p>목적지가 정해지지 않은 날에도 주변 가격을 보고 싶어 지도 검색을 추가했다. 부가정보와 운영기관 필터, 카드 할인은 토스 미니앱과 오피넷 등 다른 앱에 남겨진 이용자 의견을 참고했다. 처음에 39종이던 할인카드는 단종된 카드를 포함해 현재 225종까지 늘었다.</p>
     </div>
   </section>
   <h2 class="ch">만들면서 바꾼 것</h2>
@@ -52,42 +51,41 @@
   <section class="t r">
     <h3>빙 도는 길에서도 방향이 보이는 경로선</h3>
     <div>
-      <p>기능을 구현하며 가장 핵심적인 개선이라고 느낀 것은 경로선에 넣은 화살표다. 처음에는 경로를 단색 선 하나로 그렸다. 초기 테스트에서는 알아차리지 못했지만, 빙빙 도는 구간이나 유턴처럼 같은 길을 되돌아오는 구간이 모두 한 줄로 뭉쳐 보여 어느 방향으로 가는지 구분할 수 없었다.</p>
+      <p>신사역 주변에서 한 바퀴 돌아 다시 같은 길로 들어오는 경로를 검색했다. 가는 길과 돌아오는 길이 한 줄로 겹쳤다. 선을 따라가 봐도 어느 쪽으로 진입해야 하는지 알기 어려웠다.</p>
       <p>그라데이션을 넣어 보고 외곽선만으로 구분해 보기도 한 끝에, 외곽선 안에 진행 방향 화살표를 넣는 지금의 형태로 정했다. 지도를 확대하거나 축소해도 선의 두께와 화살표 간격은 일정하게 유지된다.</p>
     </div>
   </section>
   <figure class="pan "><div class="chg"><div><p>처음 구상</p><div class="idea"><span>내 시간의 값어치</span><b><i>?</i>원 / 시간</b></div></div><div><p>지금</p><img loading="lazy" src="images/time-picker.webp" width="780" height="784" alt="얼마나 더 돌아가도 괜찮은지 고르는 시트. 10분이 선택되어 있다."></div></div><figcaption>왼쪽은 처음 구상을 옮긴 도식이고, 오른쪽은 실제 앱 화면이다.</figcaption></figure>
   <section class="t r">
-    <h3>시간의 값어치 대신 돌아가도 되는 시간</h3>
+    <h3>몇 분까지 돌아갈 수 있을까?</h3>
     <div>
       <p>처음에는 시간당 금액을 입력받아 비용에 더하려 했다. 하지만 직접 사용해 보니 내 시간이 한 시간에 얼마인지 정하는 것부터 애매했고, 같은 10분도 출근길과 여유 있는 날에는 다르게 느껴졌다.</p>
-      <p>그래서 몇 분까지 더 돌아가도 괜찮은지를 고르는 방식으로 바꿨다. 시간의 한도는 사용자가 정하고, 앱은 그 안에서 금액을 비교한다.</p>
+      <p>그래서 몇 분까지 더 돌아가도 괜찮은지를 고르는 방식으로 바꿨다. 설정한 시간 안에 들를 수 있는 주유소를 먼저 보여주고, 그 안에서 실질 가격이 낮은 순으로 정렬했다.</p>
     </div>
   </section>
   <section class="pan try" aria-labelledby="tryh">
     <div>
       <h3 id="tryh">시간에 따라 달라지는 추천</h3>
-      <p>실제 검색 결과로 순서가 바뀌는 과정을 확인할 수 있다.</p>
+      <p>우회 시간을 10분에서 3분으로 줄이면 순서가 바뀐다.</p>
       <label for="lim">더 돌아가도 되는 시간 <output id="limv" for="lim">10분까지</output></label>
       <input id="lim" type="range" min="0" max="16" value="10">
       <label class="check">카드 할인 넣기 <input id="card" type="checkbox" role="switch" checked></label>
       <p id="say" aria-live="polite"></p>
     </div>
     <ol id="rank"></ol>
-    <small>2026년 12월 24일 앱 검색 결과 21곳 중 9곳이다. 휘발유 5만원, 연비 12km/L, 신한카드 Deep Oil(GS칼텍스 10%) 기준이며, 이 경로에는 통행료가 없다. 가격 출처: 한국석유공사 오피넷</small>
+    <small>2026년 12월 24일 앱 검색 결과 21곳 중 9곳이다. 휘발유 5만원, 연비 12km/L, 신한카드 Deep Oil(GS칼텍스 10%, 전월 실적 충족) 기준이며, 이 경로에는 통행료가 없다. 가격 출처: 한국석유공사 오피넷</small>
   </section>
   <figure class="pan "><div class="two"><span class="ph"><img loading="lazy" src="images/JR-HM-001.webp" width="780" height="1688" alt="메인 화면. 출발지와 도착지 입력, 주유 조건이 있다."></span><span class="ph"><img loading="lazy" src="images/JR-RT-003.webp" width="780" height="1688" alt="필터 시트. 주유 방식, 부가정보, 운영기관을 고른다."></span></div></figure>
   <section class="t r">
     <h3>메인에는 경로 찾기만</h3>
     <div>
-      <p>메인에 ‘내 주변’과 ‘경로 찾기’를 함께 두었을 때는 앱을 열자마자 두 방식 중 하나를 골라야 했고, 앱의 정체성도 흐려졌다. 메인에는 경로 찾기만 남기고, 주변 가격을 둘러보는 기능은 상단 아이콘으로 여는 지도로 옮겼다.</p>
+      <p>메인에 ‘내 주변’과 ‘경로 찾기’를 함께 두었을 때는 앱을 열자마자 두 방식 중 하나를 골라야 했다. 그래서 메인에는 경로 찾기만 남기고, 주변 가격을 둘러보는 기능은 상단 아이콘으로 여는 지도로 옮겼다.</p>
     </div>
   </section>
   <section class="t r">
     <h3>지도에서 탭한 곳을 바로 찾기</h3>
     <div>
-      <p>지도 앱에서는 장소 이름을 누르면 바로 선택되지만, 카카오맵 API의 지도는 장소 이름까지 모두 이미지여서 선택할 수 없다. 출발지와 도착지를 고르는 화면에서는 이 차이가 특히 어색하게 느껴졌다.</p>
-      <p>그래서 지도를 탭하면 그 위치의 장소를 빠르게 검색해 바로 보여주도록 했다. 평소 지도 앱을 쓰던 방식 그대로 장소를 고를 수 있게 하기 위해서다.</p>
+      <p>출발지나 도착지를 고를 때 지도에 보이는 장소 이름을 눌러도 선택되지 않았다. 그래서 검색 결과 지도에서 한 지점을 누르면 반경 40m 안의 장소를 찾아 보여주도록 했다.</p>
     </div>
   </section>
   <h2 class="ch">제약 안에서 지킨 것</h2>
@@ -96,65 +94,55 @@
     <tr><th scope="row">다중 목적지 길찾기</th><td>알 수 있음</td><td class="x">알 수 없음</td></tr>
     <tr class="pick"><th scope="row">실제 도로 기준 길찾기<small>지금 쓰는 방식</small></th><td>알 수 있음</td><td>알 수 있음</td></tr></tbody></table></figure>
   <section class="t r">
-    <h3>빠른 계산보다 통행료</h3>
+    <h3>통행료까지 계산할 후보를 추렸다</h3>
     <div>
-      <p>직선거리로 추정하거나 카카오 다중 목적지 길찾기 API를 쓰면 더 빠르고 비용도 아낄 수 있었다. 다만 다중 목적지 API의 요약에는 거리와 시간만 있고, 직선거리로도 통행료는 알 수 없었다.</p>
-      <p>더 가까워도 통행료 때문에 비싸지는 곳을 가려내는 것이 이 앱의 핵심이라고 판단했다. 그래서 실제 도로를 기준으로 한 길찾기를 유지하는 대신, 다시 계산하는 대상을 상위 후보로 좁혔다.</p>
+      <p>가까운 주유소라도 통행료가 붙으면 순위가 바뀔 수 있다. 그래서 실질 가격이 낮을 것으로 예상되는 곳과 경로에서 가까운 곳을 후보로 추린 뒤, 실제 도로 경로를 다시 조회하고 통행료를 반영했다.</p>
     </div>
   </section>
   <figure class="pan mid"><ol class="flow"><li><b>휴대폰</b>출발지와 도착지 좌표</li><li><b>경로 계산</b>계산하는 데만 사용</li><li class="off"><b>서버 저장</b>하지 않음</li></ol></figure>
   <section class="t r">
     <h3>위치는 서버에 남기지 않기</h3>
     <div>
-      <p>위치 데이터를 모으면 개선에 도움이 될 것 같았다. 하지만 위치정보지원센터에 문의한 결과, 저장하는 순간 지켜야 할 규제와 책임이 크게 늘어난다는 것을 알게 되었다.</p>
-      <p>그래서 좌표는 경로를 계산하는 데만 쓰고 서버에는 저장하지 않는 구조로 정했다. 길을 찾는 과정에서 카카오모빌리티에 좌표가 전달된다는 점은 개인정보처리방침에 적었다.</p>
+      <p>위치정보지원센터에 문의한 뒤, 경로 계산에 쓴 좌표를 자체 서버에 저장하지 않기로 했다. 길찾기를 위해 카카오모빌리티에 좌표를 전달한다는 점은 개인정보처리방침에 명시했다.</p>
     </div>
   </section>
   <figure class="pan mid"><ol class="flow"><li><b>오전 6시</b>전체 가격 갱신</li><li><b>검색할 때</b>06시 가격으로 비교</li><li><b>정한 시각</b>목표 가격 이하면 알림</li></ol></figure>
   <section class="t r">
-    <h3>하루 300회 안에서 가격 보여주기</h3>
+    <h3>모든 화면의 가격 기준을 오전 6시로 맞췄다</h3>
     <div>
       <p>가격은 한국석유공사 오피넷에서 가져온다. 무료 API는 하루 300회까지 쓸 수 있어 이용 조건을 직접 문의했고, 답변을 받은 뒤 가격 수집을 하루 4회에서 1회로 줄였다.</p>
-      <p>지금은 매일 오전 6시에 가격을 갱신하고, 앱의 모든 화면이 이 시각의 가격을 기준으로 삼는다. 가격 알림도 하루 한 번, 사용자가 정한 시각에 보낸다.</p>
+      <p>지금은 매일 오전 6시에 갱신한 가격을 모든 화면에서 똑같이 쓴다. 가격 알림은 사용자가 정한 시각에 하루 한 번 보내지만, 비교하는 가격은 그날 오전 6시 기준이다.</p>
     </div>
   </section>
   <figure class="pan mid"><table class="cmpt"><caption class="sr">앱 패키징 방식별 권한 창</caption><thead><tr><th scope="col">패키징 방식</th><th scope="col">위치 권한을 물을 때</th></tr></thead><tbody><tr><th scope="row">TWA</th><td class="x">삼성 인터넷이 기본이면 창이 뜨지 않음</td></tr><tr><th scope="row">TWA, 크롬 고정</th><td class="x">‘Chrome에서 실행 중’ 배너가 뜸</td></tr><tr class="pick"><th scope="row">Capacitor 웹뷰<small>지금 쓰는 방식</small></th><td>폰의 기본 권한 창</td></tr></tbody></table></figure>
   <section class="t r">
     <h3>권한 창은 폰의 기본 창으로</h3>
     <div>
-      <p>처음에는 크롬 기반의 TWA로 앱을 패키징했다. 그런데 삼성 인터넷이 기본 브라우저인 폰에서는 위치 권한 창이 뜨지 않았고, 크롬으로 고정하자 ‘Chrome에서 실행 중’이라는 배너가 나타났다.</p>
-      <p>갤럭시 사용자에게 크롬의 사이트 권한 창은 낯설다. 권한은 폰의 기본 창으로 묻는 것이 맞다고 보고 Capacitor 웹뷰로 전환했다.</p>
+      <p>처음에는 TWA로 앱을 패키징했는데, 휴대폰의 기본 브라우저에 따라 위치 권한을 요청하는 방식이 달라졌다. 브라우저 설정에 관계없이 Android의 기본 권한 창을 띄우기 위해 Capacitor 웹뷰로 전환했다.</p>
     </div>
   </section>
   <figure class="pan bleed"><div class="half"><div><span class="ph"><img loading="lazy" src="images/JR-ST-001.webp" width="780" height="1688" alt="라이트 테마의 주유소 상세 화면"></span></div><div><span class="ph"><img loading="lazy" src="images/JR-ST-001-dark.webp" width="780" height="1688" alt="다크 테마의 주유소 상세 화면"></span></div></div></figure>
   <section class="t r">
-    <h2>같은 규칙으로 맞춘 화면</h2>
+    <h2>수정 전후 9개 화면을 비교했다</h2>
     <div>
-      <p>블루는 선택값과 카드 할인가처럼 시선이 가야 하는 곳에만 사용하고, 빈 화면과 토스트, 지도 말풍선은 공통 컴포넌트로 묶었다. 다크 모드도 같은 토큰을 기준으로 설계했다.</p>
-      <p>화면을 고칠 때는 수정 전후의 9개 화면을 픽셀 단위로 비교해, 의도하지 않은 레이아웃 변화가 없는지 확인했다.</p>
+      <p>라이트와 다크 테마는 같은 토큰을 기준으로 설계했다. 수정 전후에는 9개 화면을 픽셀 단위로 비교해 의도하지 않은 변화가 없는지 확인했다.</p>
     </div>
   </section>
   <figure class="pan mid"><ol class="flow four"><li><b>경로 검색</b>route_search</li><li><b>결과 보기</b>route_result_view</li><li><b>주유소 보기</b>station_view</li><li class="on"><b>내비 전송</b>navi_send</li></ol></figure>
   <section class="t r">
-    <h2>아직 측정하지 못한 효과</h2>
+    <h2>주유소 선택을 어떻게 확인할까?</h2>
     <div>
-      <p>출시 전에는 시나리오 60개를 직접 점검하고, 12명과 Google Play 비공개 테스트를 진행해 흐름이 제대로 작동하는지 확인했다. 실제로 도움이 되는지는 이제부터 확인해야 한다.</p>
-      <p>이를 위해 검색부터 내비 전송까지 네 단계를 GA4로 기록하고, 주간 내비 전송 횟수를 북극성 지표로 정했다. 앱에서는 실제로 주유했는지까지 알 수 없어, 주유소를 골라 내비로 보낸 순간을 기준으로 삼았다. 위치와 주소, 검색어, 목표 가격, 메모는 보내지 않는다.</p>
+      <p>출시 전에는 60개 시나리오를 직접 점검하고 12명과 Google Play 비공개 테스트를 진행했다. 출시 후 실제 이용 효과는 아직 측정하지 못했다.</p>
+      <p>앱에서 실제 주유 여부까지 확인할 수는 없다. 주유소를 고른 뒤 내비게이션으로 보낸 횟수를 매주 집계하기로 했다. 어느 단계에서 이용을 멈추는지 살펴보기 위해 경로 검색부터 내비 전송까지 네 단계에 GA4 이벤트를 설정했다.</p>
     </div>
   </section>
   <section class="t r last">
     <h2>직접 쓰며 남은 아쉬움</h2>
     <div>
       <p>나는 운전할 때 내비게이션 앱 두 개를 함께 사용한다. 주유경로를 만든 데에는 같은 목적지를 두 번 검색하는 번거로움을 줄이고 싶은 이유도 있었다. 하지만 ‘경유 안내’ 버튼 하나로 두 앱에 동시에 경로를 보내는 것은 아직 해결하지 못했다.</p>
-      <p>그중 하나인 아틀란은 주유소와 목적지를 한 경로로 묶어 전달하는 방식을 지원하지 않는다. 그래서 주유소를 먼저 보내고, 도착하면 목적지를 이어서 보내는 방식으로 대신했다.</p>
-      <p>경로의 기준을 충분히 알리지 못한 점도 아쉽다. 주유경로는 카카오모빌리티가 현재 교통상황을 반영해 추천하는 경로로 우회 시간을 계산하지만, 화면에서는 이 사실이 전혀 드러나지 않는다. 나 역시 뒤늦게 알아차렸을 만큼, 계산의 근거를 사용자가 느낄 수 있게 전하는 일이 과제로 남았다.</p>
-    </div>
-  </section>
-  <section class="t r last">
-    <h2>화면보다 먼저였던 제약</h2>
-    <div>
-      <p>돌아보면 화면보다 먼저 UX를 정한 것은 API 한도와 이용 정책, 개인정보 같은 현실적인 제약이었다. 직접 만들고 계속 써 본 덕분에 ‘시간당 금액’이나 방향을 알기 어려운 경로선처럼, 사용해 봐야 알 수 있는 불편을 찾아 고칠 수 있었다.</p>
-      <p>반면 화면 하나를 고칠 때 다른 화면이 어떻게 달라지는지 한눈에 보기 어려웠다. 다음에는 검색 결과가 없거나 위치 권한을 거절한 경우 같은 상태를 처음부터 목록으로 정리하고 시작하려 한다.</p>
+      <p>아틀란은 주유소와 목적지를 한 경로로 묶어 전달하는 방식을 지원하지 않는다. 그래서 주유소를 먼저 보내고, 주유경로로 돌아오면 목적지를 보내는 버튼이 나타나도록 했다.</p>
+      <p>화면을 하나 고치면 다른 화면에 어떤 영향이 있는지 한눈에 보기 어려웠다. 다음에는 검색 결과가 없을 때나 위치 권한을 거절했을 때처럼 직접 실행해야 보이는 상태부터 목록으로 정리해 두려 한다.</p>
+      <p>결과 화면의 ‘+3분’도 아쉬움으로 남는다. 카카오모빌리티가 현재 교통상황을 반영해 추천한 경로와 비교한 값인데, 화면에는 기준이 되는 경로가 보이지 않는다. 평소 쓰는 내비가 다른 길을 추천한다면 이 3분을 어떻게 받아들여야 할까? 계산의 기준까지 화면에서 알 수 있게 하는 일이 과제로 남았다.</p>
     </div>
   </section>
 </article>
