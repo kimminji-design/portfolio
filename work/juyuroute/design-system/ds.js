@@ -5,16 +5,18 @@ const byNo = Object.fromEntries(COMPS.map(c => [c.no, c]));
 const link = t => t.replace(/JR-[A-Z]{2}-\d{3}/g, id => byId[id] ? `<a class="id" href="#${id}">${id}</a>` : id);
 const tags = ev => ev.split(' ').filter(Boolean).map(e => `<code>${e}</code>`).join(' ');
 const shot = (id, alt = '') => NO_SHOT.includes(id) ? '<span class="ph no"><span>캡처 없음</span></span>' : `<span class="ph"><img loading="lazy" src="../images/${id}.webp" width="780" height="1688" alt="${alt}"></span>`;
+const short = n => n.replace(/\(.*/, '');
 const press = (box, b) => [...box.children].forEach(x => x.setAttribute('aria-pressed', x === b));
 
 // 개요
 $('banner').innerHTML = [['C-18', 'C-02', 'C-21'], ['C-23', 'C-17', 'C-01', 'C-28'], ['C-22', 'C-19', 'C-29', 'C-04']].map(col => `<div>${col.map(n => byNo[n].demo).join('')}</div>`).join('');
 $('banner').classList.add('ui');
+
 $('cards').innerHTML = [
   ['color', '파운데이션', '컬러, 타이포그래피, 간격, 모션', `<div class="cc">${['--blue', '--g900', '--g700', '--g500', '--g300', '--g100'].map(n => `<i style="background:${COLORS.find(c => c[0] === n)[1]}"></i>`).join('')}</div>`],
   ['components', '컴포넌트', `${COMPS.length}개의 스펙과 쓰는 규칙`, `<div class="ui cu">${byNo['C-03'].demo}${byNo['C-02'].demo}</div>`],
   ['screens', '화면', `${SCREENS.length}개 화면의 명세와 상태`, `<div class="cs">${['JR-HM-002', 'JR-RT-001', 'JR-ST-003'].map(i => shot(i)).join('')}</div>`],
-  ['flows', '유저 플로우', `핵심 흐름 ${FLOWS.length}개와 예외`, `<div class="cf">${FLOWS[0].steps.slice(3).map(s => `<span>${byId[s[1]].name.replace(/\(.*/, '')}</span>`).join('')}</div>`],
+  ['flows', '유저 플로우', `핵심 흐름 ${FLOWS.length}개와 예외`, `<div class="cf">${FLOWS[0].steps.slice(3).map(s => `<span>${short(byId[s[1]].name)}</span>`).join('')}</div>`],
 ].map(([h, t, d, v]) => `<a href="#${h}"><div class="cv" aria-hidden="true">${v}</div><h2>${t}</h2><p>${d}</p></a>`).join('');
 
 // 컬러
@@ -67,7 +69,7 @@ function flow(id) {
   const lane = (n, fn) => `<b class="ln">${n}</b>` + f.steps.map(fn).join('');
   $('fl').innerHTML = `<div class="fh"><h2>${f.name}</h2><p>${f.goal}</p><p><b>완료 기준</b> ${f.done}</p></div><div class="scr" tabindex="0" role="region" aria-label="${f.name} 단계"><div class="lanes" style="--n:${f.steps.length}">
   ${lane('사용자', (s, i) => `<div class="act"><i>${i + 1}</i>${s[0]}</div>`)}
-  ${lane('화면', s => byId[s[1]] ? `<a class="st1" href="#${s[1]}">${shot(s[1])}<strong>${byId[s[1]].name.replace(/\(.*/, '')}</strong><small>${s[1]}</small></a>` : `<div class="st1"><span class="ph no"><span>${s[1]}</span></span><strong>${s[1]}</strong><small>앱 밖</small></div>`)}
+  ${lane('화면', s => byId[s[1]] ? `<a class="st1" href="#${s[1]}">${shot(s[1])}<strong>${short(byId[s[1]].name)}</strong><small>${s[1]}</small></a>` : `<div class="st1"><span class="ph no"><span>${s[1]}</span></span><strong>${s[1]}</strong><small>앱 밖</small></div>`)}
   ${lane('시스템', s => `<p>${s[2]}</p>`)}
   ${lane('예외', s => s[3] ? `<p class="ex">${link(s[3])}</p>` : '<p></p>')}
   ${lane('이벤트', s => `<p>${tags(s[4])}</p>`)}</div></div>`;
@@ -78,16 +80,46 @@ $('fun').innerHTML = EVENTS.filter(e => e[4]).map(e => `<li><b>${e[1]}</b><code>
 $('ev').innerHTML = EVENTS.map(([n, w, s, p]) => `<tr><td>${n}</td><td>${w}</td><td>${link(s)}</td><td>${p}</td></tr>`).join('');
 
 // 상세: 컴포넌트와 화면
+const card = s => `<a href="#${s.id}">${shot(s.id)}<b>${s.name}</b><small>${s.id}</small></a>`;
 const pager = (list, i, k, n) => `<nav class="pg" aria-label="이전과 다음">${[-1, 1].map(d => { const x = list[i + d]; return x ? `<a href="#${x[k]}"><small>${d < 0 ? '이전' : '다음'}</small>${x[n]}</a>` : '<span></span>'; }).join('')}</nav>`;
 function comp(no) {
   const c = byNo[no], used = SCREENS.filter(s => s.c.split(' ').includes(no));
   $('detail').innerHTML = `<p class="bc"><a href="#components">컴포넌트</a> / ${c.group}</p><h1>${c.name}</h1><p class="ld">${c.use}</p>
-  <div class="pv ui" id="pv"><div class="sg" role="group" aria-label="견본 테마"><button type="button" aria-pressed="true">라이트</button><button type="button" aria-pressed="false">다크</button></div>${c.demo}</div>
-  <div class="two"><div><h2>스펙</h2><ul class="sp">${c.spec.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h2>쓰는 규칙</h2><p>${c.rule}</p><p class="mt0">번호 ${no}${c.cls ? `<br>클래스 ${c.cls}` : ''}</p></div></div>
-  ${used.length ? `<h2>쓰인 화면</h2><div class="sgd">${used.map(s => `<a href="#${s.id}">${shot(s.id)}<b>${s.name}</b><small>${s.id}</small></a>`).join('')}</div>` : ''}${pager(COMPS, COMPS.indexOf(c), 'no', 'name')}`;
-  const g = $('pv').firstElementChild;
+  <div class="tb" role="group" aria-label="견본 테마"><button type="button" aria-pressed="true">라이트</button><button type="button" aria-pressed="false">다크</button></div>
+  <h2>구조</h2><div class="pv ui" id="pv"><div class="dm">${c.demo}</div><svg aria-hidden="true"></svg></div>
+  <ol class="lg">${ANATOMY[no].map(a => `<li>${a[1]}</li>`).join('')}</ol>
+  <h2>스펙</h2><ul class="sp">${c.spec.map(x => `<li>${x}</li>`).join('')}${c.cls ? `<li>클래스 이름 <code>${c.cls}</code></li>` : ''}<li>컴포넌트 번호 <code>${no}</code></li></ul>
+  <h2>사용 규칙</h2><p class="rl0">${c.rule}</p>
+  ${used.length ? `<h2>쓰인 화면</h2><div class="sgd">${used.map(card).join('')}</div>` : ''}${pager(COMPS, COMPS.indexOf(c), 'no', 'name')}`;
+  const g = $('detail').querySelector('.tb');
   g.onclick = e => { const b = e.target.closest('button'); if (b) { press(g, b); $('pv').dataset.ui = b === g.lastElementChild ? 'dark' : ''; } };
 }
+// 견본 요소의 위치를 재서 번호와 지시선을 그려요
+function callouts() {
+  const pv = $('pv'); if (!pv || $('detail').hidden) return;
+  const no = location.hash.slice(1), box = pv.getBoundingClientRect(), dm = pv.querySelector('.dm'), d = dm.getBoundingClientRect();
+  const pts = (ANATOMY[no] || []).map(([q, , at], i) => {
+    const r = dm.querySelector(q).getBoundingClientRect();
+    return { i, at, t: r.top - box.top, c: (r.left + r.right) / 2 - box.left, l: r.left - box.left, r: r.right - box.left, y: r.top + r.height / 2 - box.top, m: (r.left + r.right) / 2 - (d.left + d.right) / 2 };
+  });
+  const L = [], R = [], top = d.top - box.top - 40;
+  let out = '';
+  const dot = (x, y, tx, ty, i) => `<path d="M${x} ${y}L${tx} ${ty}"/><circle class="e" cx="${tx}" cy="${ty}" r="2.5"/><circle cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y + 4.5}">${i + 1}</text>`;
+  pts.forEach(p => p.at === 't' ? out += dot(p.c, top, p.c, p.t - 2, p.i) : p.at === 'r' ? R.push(p) : (p.m < -4 ? L : p.m > 4 ? R : L.length <= R.length ? L : R).push(p));
+  for (const [side, dir] of [[L, -1], [R, 1]]) {
+    side.sort((a, b) => a.y - b.y);
+    side.forEach((p, k) => { p.ny = k ? Math.max(p.y, side[k - 1].ny + 34) : p.y; });
+    const over = side.length ? (side.at(-1).ny - side.at(-1).y) / 2 : 0;
+    for (const p of side) {
+      const y = p.ny - over, gap = innerWidth < 700 ? 20 : 52;
+      const x = dir < 0 ? Math.max(16, d.left - box.left - gap) : Math.min(box.width - 16, d.right - box.left + gap), t = dir < 0 ? p.l - 2 : p.r + 2;
+      out += dot(x, y, t, p.y, p.i);
+    }
+  }
+  pv.lastElementChild.innerHTML = out;
+}
+addEventListener('resize', callouts);
+document.fonts.ready.then(callouts);
 function screen(id) {
   const s = byId[id], fl = FLOWS.filter(f => f.steps.some(t => t[1] === id));
   const row = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '';
@@ -97,25 +129,67 @@ function screen(id) {
   ${row('컴포넌트', s.c.split(' ').map(c => `<a class="id" href="#${c}">${byNo[c].name}</a>`).join(', '))}${row('이벤트', tags(s.ev))}${row('흐름', fl.map(f => `<a class="id" href="#${f.id}">${f.name}</a>`).join('<br>'))}${row('코드', s.el)}</dl></div></div>${pager(SCREENS, SCREENS.indexOf(s), 'id', 'name')}`;
 }
 
+// 목차: 위쪽은 대분류, 왼쪽은 그 안의 항목
+const NAV = [
+  ['개요', [['home', '소개'], ['principles', '원칙과 표기'], ['log', '변경 이력']]],
+  ['파운데이션', [['color', '컬러'], ['type', '타이포그래피'], ['space', '간격과 모서리'], ['motion', '모션']]],
+  ['컴포넌트', [['components', '전체 보기'], ...COMPONENTS.map(([g, l]) => [null, g, l.map(c => [c[0], c[1]])])]],
+  ['화면 설계', [['ia', '정보 구조'], ['screens', '화면 목록'], ['ids', '화면 ID 체계'], ['flows', '유저 플로우'], ['events', '이벤트 사전']]],
+];
+$('gn').innerHTML = NAV.map(([t, l]) => `<a href="#${l[0][0]}">${t}</a>`).join('');
+$('nav').innerHTML = NAV.map(([t, l]) => `<div><b>${t}</b>${l.map(([h, n, sub]) => h ? `<a href="#${h}">${n}</a>` : `<span class="grp">${n}</span>${sub.map(([h, n]) => `<a class="s" href="#${h}">${n}</a>`).join('')}`).join('')}</div>`).join('') + '<p><a href="../">회고 읽기</a><a href="../../">모든 작업</a></p>';
+const pages = [...document.querySelectorAll('[data-p]')], navs = [...$('nav').querySelectorAll('a')], groups = [...$('nav').querySelectorAll('div')];
+
+// 오른쪽 눈금 목차
+let marks = [];
+function minimap(sec) {
+  marks = [...sec.querySelectorAll('h1,h2')];
+  $('mini').hidden = marks.length < 3;
+  $('mini').innerHTML = marks.map((m, i) => `<button type="button" data-i="${i}"><span>${m.textContent}</span></button>`).join('');
+  tick();
+}
+function tick() {
+  let k = 0; marks.forEach((m, i) => { if (m.getBoundingClientRect().top < 200) k = i; });
+  if (innerHeight + scrollY > document.documentElement.scrollHeight - 4 && scrollY) k = marks.length - 1;
+  [...$('mini').children].forEach((b, i) => i === k ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+}
+addEventListener('scroll', tick, { passive: true });
+$('mini').onclick = e => { const b = e.target.closest('button'); if (b) +b.dataset.i ? marks[b.dataset.i].scrollIntoView() : scrollTo(0, 0); };
+
 // 주소의 # 뒤 값으로 페이지를 바꿔요
-const pages = [...document.querySelectorAll('[data-p]')], navs = [...$('nav').querySelectorAll('a')];
-let first = true;
+let first = true, last = '';
 function go() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
   if (h === 'main') return;
   let p = h, nav = h;
-  if (byNo[h]) { comp(h); p = 'detail'; nav = 'components'; }
+  if (byNo[h]) { comp(h); p = 'detail'; }
   else if (byId[h]) { screen(h); p = 'detail'; nav = 'screens'; }
   else if (h === 'flows' || FLOWS.some(f => f.id === h)) { flow(h === 'flows' ? 'F-01' : h); p = nav = 'flows'; }
   else if (!pages.some(x => x.dataset.p === h)) p = nav = 'home';
   pages.forEach(x => x.hidden = x.dataset.p !== p);
-  navs.forEach(a => a.hash === '#' + nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  const t = pages.find(x => !x.hidden).querySelector('h1');
+  const cur = navs.find(a => a.hash === '#' + nav);
+  navs.forEach(a => a === cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  groups.forEach((g, i) => { const on = g.contains(cur); g.classList.toggle('on', on); on ? $('gn').children[i].setAttribute('aria-current', 'true') : $('gn').children[i].removeAttribute('aria-current'); });
+  const sec = pages.find(x => !x.hidden), t = sec.querySelector('h1');
   document.title = (p === 'home' ? '' : t.textContent + ' | ') + '주유경로 디자인 시스템';
   document.body.classList.remove('open'); $('mb').setAttribute('aria-expanded', false);
-  if (!first) { if (!FLOWS.some(f => f.id === h)) scrollTo({ top: 0, behavior: 'instant' }); t.tabIndex = -1; t.focus({ preventScroll: true }); }
-  first = false;
+  if (!first) { if (p !== 'flows' || last !== 'flows') scrollTo({ top: 0, behavior: 'instant' }); t.tabIndex = -1; t.focus({ preventScroll: true }); }
+  first = false; last = p;
+  minimap(sec); callouts();
+  if (cur && innerWidth > 1000) { const n = $('nav'), y = cur.offsetTop; if (y < n.scrollTop + 40 || y > n.scrollTop + n.clientHeight - 80) n.scrollTop = y - 200; }
 }
 addEventListener('hashchange', go);
 $('mb').onclick = () => $('mb').setAttribute('aria-expanded', document.body.classList.toggle('open'));
+
+// 검색
+const INDEX = [...NAV.flatMap(([t, l]) => l.filter(x => x[0]).map(x => [x[0], x[1], t])), ...COMPS.map(c => [c.no, c.name, '컴포넌트 ' + c.no]), ...SCREENS.map(s => [s.id, s.name, '화면 ' + s.id]), ...FLOWS.map(f => [f.id, f.name, '유저 플로우'])];
+function find() {
+  const q = $('sq').value.trim().toLowerCase();
+  const l = q ? INDEX.filter(x => x.join(' ').toLowerCase().includes(q)).slice(0, 12) : [];
+  $('sr').innerHTML = l.map(([h, n, t]) => `<li><a href="#${h}">${n}<small>${t}</small></a></li>`).join('') || (q ? '<li class="no0">맞는 항목이 없어요. 다른 이름이나 번호로 찾아보세요.</li>' : '');
+}
+$('sb').onclick = () => { $('sq').value = ''; find(); $('sd').showModal(); };
+$('sq').oninput = find;
+$('sq').onkeydown = e => { const a = $('sr').querySelector('a'); if (e.key === 'Enter' && a) { e.preventDefault(); a.click(); } };
+$('sd').onclick = e => { if (e.target === $('sd') || e.target.closest('a')) $('sd').close(); };
 go();
