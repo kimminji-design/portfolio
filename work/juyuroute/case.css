@@ -8,7 +8,6 @@ figcaption{font-size:14px;line-height:1.7;text-align:center;margin-top:44px;max-
 .t dl{display:grid;gap:12px;align-content:start;font-size:15px;line-height:1.7}.t dl div{display:grid;grid-template-columns:52px 1fr}.t dt{font-weight:600}
 .go{display:flex;gap:28px;margin-top:36px!important;font-weight:500}
 .ch{font-size:clamp(24px,2.3vw,32px);line-height:1.35;letter-spacing:-.01em;margin:clamp(130px,15vw,210px) 0 0}.ch+.pan{margin-top:40px}
-.lines{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;width:100%}.lines li{text-align:center;font-size:15px;font-weight:500}.lines img{width:100%;margin-bottom:12px}
 .why tr:not(.pick) td:last-child{color:var(--sub)}
 .t.last{margin-top:clamp(96px,13vw,190px)}
 
@@ -39,9 +38,10 @@ figcaption{font-size:14px;line-height:1.7;text-align:center;margin-top:44px;max-
 .half{display:grid;grid-template-columns:1fr 1fr}.half>div{display:grid;place-items:center;padding:clamp(28px,8vw,112px) 12%}.half .ph{width:min(100%,280px)}.half>div+div{background:#000}
 .rel{margin-top:clamp(120px,15vw,220px)}.rel h2{font-size:20px;margin-bottom:22px}
 
+.caps,.lines{display:grid;grid-template-columns:1fr 1fr;gap:32px;width:100%}.lines{grid-template-columns:repeat(3,1fr);max-width:860px;margin-top:64px}.caps li,.lines li{text-align:center;font-size:15px;font-weight:500}.caps img,.lines img{width:100%;margin-bottom:12px}
 @media(max-width:700px){
   .cover{margin:0 calc(var(--g)*-1);aspect-ratio:1/1.06;gap:4%}.cover .ph{width:44%}.pan{margin-inline:calc(var(--g)*-1)}
-  .t{margin-top:40px}.t.first>div{order:-1}.lines{grid-template-columns:1fr 1fr!important;gap:28px 16px!important}.bill,.try{grid-template-columns:minmax(0,1fr)}.bill{gap:16px}.tagp{font-size:34px}
+  .t{margin-top:40px}.t.first>div{order:-1}.caps,.lines{gap:12px}.lines{margin-top:36px}.caps li,.lines li{font-size:14px;line-height:1.5}.bill,.try{grid-template-columns:minmax(0,1fr)}.bill{gap:16px}.tagp{font-size:34px}
   .chg{gap:16px}.idea b{font-size:18px}.idea i{width:36px}.idea span{font-size:14px}
   .flow,.flow.four{grid-template-columns:1fr;gap:28px;max-width:280px}.flow li{aspect-ratio:auto;padding:20px}.flow li+li:before,.flow.four li+li:before{right:50%;top:-29px;width:0;height:28px;border:0;border-left:1px dashed #888}
   .cmpt{font-size:15px}.cmpt th,.cmpt td{padding:15px 12px}.try label{margin-top:28px}figcaption{margin-top:32px}
